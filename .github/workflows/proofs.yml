@@ -1,0 +1,54 @@
+name: Lean proofs and RTL
+"on":
+  push:
+    branches: [main]
+    paths: ['lean/**', 'src/**', 'tools/compile_rules.py', 'tests/smoke_theorem.py', 'tests/smoke_rtl.py', 'Makefile', '.github/workflows/proofs.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [rules, frontend]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up the pinned Lean toolchain manager
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run the Lean rule exporter and compare the 77 rules
+        if: matrix.check == 'rules'
+        run: |
+          elan toolchain install leanprover/lean4:v4.30.0
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-tomli
+          make PYTHON=/usr/bin/python3 check-theorems
+      - name: Build the frontend from locked dependencies and audit axioms
+        if: matrix.check == 'frontend'
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -euo pipefail
+          elan toolchain install "$(cat lean/lean-toolchain)"
+          (cd lean && lake exe cache get Mathlib.Data.BitVec Mathlib.Data.Fintype.Pi)
+          git diff --exit-code -- lean/lake-manifest.json
+          make PYTHON=/usr/bin/python3 check-lean
+      - name: Verify the RTL and theorem-enabled synthesis paths
+        if: matrix.check == 'frontend'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y g++ make tcl python3-numpy python3-tomli berkeley-abc iverilog
+          make -j2 PYTHON=/usr/bin/python3 prepare
+          make PYTHON=/usr/bin/python3 check-rtl check-theorem-rtl

@@ -1,0 +1,22 @@
+{
+  "name": "DemoRam4x4",
+  "depth": 4,
+  "width": 4,
+  "area_um2": 7.0,
+  "latency": 1,
+  "collision": "hold",
+  "bit_order": "lsb0",
+  "ports": [
+    {
+      "kind": "rw",
+      "clock": "CK",
+      "enable": "CEN",
+      "enable_positive": false,
+      "write": "WEN",
+      "write_positive": false,
+      "addr": "A",
+      "din": "D",
+      "dout": "Q"
+    }
+  ]
+}

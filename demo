@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run the same public example in a checkout or a read-only binary installation.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+case "${1:-}" in
+    -h|--help) echo "Usage: ./demo [new-output-directory]"; exit 0 ;;
+esac
+if (( $# > 1 )); then echo "Usage: ./demo [new-output-directory]" >&2; exit 2; fi
+if [[ ! -x "$root/leansynth" ]]; then
+    echo "Make leansynth executable before running this example." >&2
+    exit 2
+fi
+"$root/leansynth" doctor --strict
+out="${1:-}"
+if [[ -z "$out" ]]; then out="$(mktemp -d "$PWD/leansynth-demo.XXXXXXXX")/xor"; fi
+"$root/leansynth" synth "$root/examples/xor/nand.txt" --period 16 --steps 48 --verify -o "$out"
+"$root/leansynth" report "$out" --embed-netlists
+out="$(cd "$out" && pwd -P)"
+printf '\nVerified XOR design\nReport  %s\nNetlist %s\n' "$out/reports/index.html" "$out/netlist/mapped.v"

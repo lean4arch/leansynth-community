@@ -1,0 +1,1542 @@
+{
+  "payload_sha256": "487ba9e9abb1fd74805b0bc52a8e3f466a4e8eb183f51671ce5d4f6d9366c7e0",
+  "rules": [
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "or",
+          [
+            "and",
+            "a",
+            "b"
+          ],
+          [
+            "and",
+            [
+              "not",
+              "a"
+            ],
+            "c"
+          ]
+        ],
+        [
+          "and",
+          "b",
+          "c"
+        ]
+      ],
+      "name": "consensus",
+      "rhs": [
+        "or",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          [
+            "not",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.consensus"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          [
+            "nand",
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "nand",
+          "b",
+          [
+            "nand",
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "name": "nand_xor",
+      "rhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_xor"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          [
+            "xor",
+            "a",
+            "b"
+          ],
+          "c"
+        ]
+      ],
+      "name": "carry",
+      "rhs": [
+        "or",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          [
+            "or",
+            "a",
+            "b"
+          ],
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.carry"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "b"
+        ],
+        [
+          "nand",
+          [
+            "nand",
+            "a",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "name": "nand_tree_mux",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_tree_mux"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "and",
+          "a",
+          [
+            "not",
+            "b"
+          ]
+        ],
+        [
+          "and",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "name": "xor_sum",
+      "rhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_sum"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        [
+          "and",
+          "b",
+          "c"
+        ],
+        [
+          "and",
+          "b",
+          "d"
+        ]
+      ],
+      "name": "mux_factor",
+      "rhs": [
+        "and",
+        "b",
+        [
+          "mux",
+          "a",
+          "c",
+          "d"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_factor"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          [
+            "not",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "name": "mux_ite",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_ite"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "or",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ],
+        [
+          "or",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "mux_pos",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_pos"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "b"
+        ],
+        [
+          "nand",
+          "a",
+          [
+            "not",
+            "b"
+          ]
+        ]
+      ],
+      "name": "nand_consensus",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_consensus"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "b"
+        ],
+        [
+          "nand",
+          [
+            "not",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "name": "nand_mux",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_mux"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "or",
+          "a",
+          "b"
+        ],
+        [
+          "not",
+          [
+            "and",
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "name": "xor_product",
+      "rhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_product"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "and",
+          [
+            "and",
+            "a",
+            "b"
+          ],
+          "c"
+        ],
+        "d"
+      ],
+      "name": "and_balance",
+      "rhs": [
+        "and",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          "c",
+          "d"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_balance"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "and_factor",
+      "rhs": [
+        "and",
+        "a",
+        [
+          "or",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_factor"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        [
+          "mux",
+          "b",
+          "c",
+          "d"
+        ],
+        "d"
+      ],
+      "name": "mux_combine",
+      "rhs": [
+        "mux",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        "c",
+        "d"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_combine"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        [
+          "mux",
+          "a",
+          "b",
+          "c"
+        ],
+        "c"
+      ],
+      "name": "mux_left",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_left"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        "b",
+        [
+          "mux",
+          "a",
+          "c",
+          "d"
+        ]
+      ],
+      "name": "mux_select_false",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "d"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_select_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        [
+          "mux",
+          "a",
+          "b",
+          "c"
+        ],
+        "d"
+      ],
+      "name": "mux_select_true",
+      "rhs": [
+        "mux",
+        "a",
+        "b",
+        "d"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_select_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "b"
+        ],
+        [
+          "nand",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "nand_factored",
+      "rhs": [
+        "and",
+        "a",
+        [
+          "or",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_factored"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "b"
+        ],
+        [
+          "nand",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "nand_tree_and",
+      "rhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_tree_and"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "nand",
+          "a",
+          "a"
+        ],
+        [
+          "nand",
+          "b",
+          "b"
+        ]
+      ],
+      "name": "nand_tree_or",
+      "rhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_tree_or"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "or",
+          [
+            "or",
+            "a",
+            "b"
+          ],
+          "c"
+        ],
+        "d"
+      ],
+      "name": "or_balance",
+      "rhs": [
+        "or",
+        [
+          "or",
+          "a",
+          "b"
+        ],
+        [
+          "or",
+          "c",
+          "d"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_balance"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "or",
+          "a",
+          "b"
+        ],
+        [
+          "or",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "or_factor",
+      "rhs": [
+        "or",
+        "a",
+        [
+          "and",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_factor"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        [
+          "and",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "name": "and_cancel",
+      "rhs": "0",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        [
+          "or",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "name": "and_reduce",
+      "rhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_reduce"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "not",
+          "a"
+        ],
+        [
+          "nand",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "nand_absorb",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_absorb"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        [
+          "or",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "name": "or_cancel",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        [
+          "and",
+          [
+            "not",
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "name": "or_reduce",
+      "rhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_reduce"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        [
+          "or",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "and_absorb",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_absorb"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "name": "and_assoc",
+      "rhs": [
+        "and",
+        "a",
+        [
+          "and",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_assoc"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        [
+          "and",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "and_dedup",
+      "rhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_dedup"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        [
+          "not",
+          "a"
+        ],
+        [
+          "not",
+          "b"
+        ]
+      ],
+      "name": "de_morgan_and",
+      "rhs": [
+        "not",
+        [
+          "or",
+          "a",
+          "b"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.de_morgan_and"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "not",
+          "a"
+        ],
+        [
+          "not",
+          "b"
+        ]
+      ],
+      "name": "de_morgan_or",
+      "rhs": [
+        "not",
+        [
+          "and",
+          "a",
+          "b"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.de_morgan_or"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        [
+          "not",
+          "a"
+        ],
+        "b",
+        "c"
+      ],
+      "name": "mux_phase",
+      "rhs": [
+        "mux",
+        "a",
+        "c",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_phase"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        [
+          "not",
+          "b"
+        ],
+        "b"
+      ],
+      "name": "mux_xor",
+      "rhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_xor"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        [
+          "nand",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "nand_cancel",
+      "rhs": [
+        "nand",
+        "a",
+        [
+          "not",
+          "b"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        [
+          "not",
+          "a"
+        ],
+        [
+          "not",
+          "b"
+        ]
+      ],
+      "name": "nand_or",
+      "rhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_or"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        [
+          "and",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "or_absorb",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_absorb"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        [
+          "or",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "name": "or_assoc",
+      "rhs": [
+        "or",
+        "a",
+        [
+          "or",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_assoc"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        [
+          "or",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "or_dedup",
+      "rhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_dedup"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        [
+          "xor",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "name": "xor_assoc",
+      "rhs": [
+        "xor",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_assoc"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        [
+          "xor",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "xor_cancel",
+      "rhs": "b",
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        [
+          "not",
+          "a"
+        ],
+        [
+          "not",
+          "b"
+        ]
+      ],
+      "name": "xor_complement",
+      "rhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_complement"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "name": "and_invert",
+      "rhs": "0",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_invert"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        "b",
+        "0"
+      ],
+      "name": "mux_false",
+      "rhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        "1",
+        "0"
+      ],
+      "name": "mux_identity",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_identity"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        "b",
+        "b"
+      ],
+      "name": "mux_same",
+      "rhs": "b",
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_same"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "mux",
+        "a",
+        "1",
+        "b"
+      ],
+      "name": "mux_true",
+      "rhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.mux_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "not",
+        [
+          "nand",
+          "a",
+          "b"
+        ]
+      ],
+      "name": "nand_and",
+      "rhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_and"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "name": "nand_invert",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_invert"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "name": "or_invert",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_invert"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "name": "xor_invert",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_invert"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        "0"
+      ],
+      "name": "and_false",
+      "rhs": "0",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        "a"
+      ],
+      "name": "and_idem",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_idem"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        "b"
+      ],
+      "name": "and_swap",
+      "rhs": [
+        "and",
+        "b",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.and_swap"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "and",
+        "a",
+        "1"
+      ],
+      "name": "and_true",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.and_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "not",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "name": "involution",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.involution"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        "0"
+      ],
+      "name": "nand_false",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        "a"
+      ],
+      "name": "nand_not",
+      "rhs": [
+        "not",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_not"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        "b"
+      ],
+      "name": "nand_swap",
+      "rhs": [
+        "nand",
+        "b",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_swap"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "nand",
+        "a",
+        "1"
+      ],
+      "name": "nand_true",
+      "rhs": [
+        "not",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.nand_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        "0"
+      ],
+      "name": "or_false",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        "a"
+      ],
+      "name": "or_idem",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_idem"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        "b"
+      ],
+      "name": "or_swap",
+      "rhs": [
+        "or",
+        "b",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.or_swap"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "or",
+        "a",
+        "1"
+      ],
+      "name": "or_true",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.or_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        "0"
+      ],
+      "name": "xor_false",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        "a"
+      ],
+      "name": "xor_idem",
+      "rhs": "0",
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_idem"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "name": "xor_swap",
+      "rhs": [
+        "xor",
+        "b",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_swap"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "xor",
+        "a",
+        "1"
+      ],
+      "name": "xor_true",
+      "rhs": [
+        "not",
+        "a"
+      ],
+      "theorem": "LeanSynth.Rewrites.Boolean.xor_true"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "not",
+        "0"
+      ],
+      "name": "not_false",
+      "rhs": "1",
+      "theorem": "LeanSynth.Rewrites.Boolean.not_false"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "not",
+        "1"
+      ],
+      "name": "not_true",
+      "rhs": "0",
+      "theorem": "LeanSynth.Rewrites.Boolean.not_true"
+    }
+  ],
+  "schema": "leansynth.theorem-rules.v1",
+  "source_sha256": "fb63fd296df8848b71ad45ddcfb76d4ab211d7d1f9455e36f86eed2e5516a415",
+  "word_rules": [
+    {
+      "direction": "reverse",
+      "lhs": [
+        "add",
+        [
+          "mul",
+          "a",
+          "c"
+        ],
+        [
+          "mul",
+          "b",
+          "c"
+        ]
+      ],
+      "name": "add_mul",
+      "rhs": [
+        "mul",
+        [
+          "add",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "theorem": "LeanSynth.Rewrites.Modular.add_mul"
+    },
+    {
+      "direction": "reverse",
+      "lhs": [
+        "add",
+        [
+          "mul",
+          "a",
+          "b"
+        ],
+        [
+          "mul",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "mul_add",
+      "rhs": [
+        "mul",
+        "a",
+        [
+          "add",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Modular.mul_add"
+    },
+    {
+      "direction": "reverse",
+      "lhs": [
+        "sub",
+        [
+          "mul",
+          "a",
+          "b"
+        ],
+        [
+          "mul",
+          "a",
+          "c"
+        ]
+      ],
+      "name": "mul_sub",
+      "rhs": [
+        "mul",
+        "a",
+        [
+          "sub",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Modular.mul_sub"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "add",
+        [
+          "add",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "name": "add_assoc",
+      "rhs": [
+        "add",
+        "a",
+        [
+          "add",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Modular.add_assoc"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "sub",
+        [
+          "add",
+          "a",
+          "b"
+        ],
+        "b"
+      ],
+      "name": "add_sub_cancel",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Modular.add_sub_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "add",
+        [
+          "sub",
+          "a",
+          "b"
+        ],
+        "b"
+      ],
+      "name": "sub_add_cancel",
+      "rhs": "a",
+      "theorem": "LeanSynth.Rewrites.Modular.sub_add_cancel"
+    },
+    {
+      "direction": "forward",
+      "lhs": [
+        "sub",
+        [
+          "sub",
+          "a",
+          "b"
+        ],
+        "c"
+      ],
+      "name": "sub_sub",
+      "rhs": [
+        "sub",
+        "a",
+        [
+          "add",
+          "b",
+          "c"
+        ]
+      ],
+      "theorem": "LeanSynth.Rewrites.Modular.sub_sub"
+    }
+  ]
+}

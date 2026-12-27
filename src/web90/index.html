@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>LeanSynth • Synthesis workspace</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 9v17h17M18 9v9h9" fill="none" stroke="white" stroke-width="3.5"/><circle cx="26" cy="10" r="2.2" fill="#9ef5d8"/></svg> LeanSynth <span>{{VERSION}}</span></div>
+  <div class="toolbar"><span id="mode"></span><button id="lang" aria-label="Language">中文</button><button id="open" hidden>Open run</button><button id="create" class="primary" hidden>New run</button></div>
+</header>
+<div class="shell">
+  <aside>
+    <div class="label">Workspace</div>
+    <nav aria-label="Synthesis views" id="nav"></nav>
+    <div id="details"></div>
+    <div class="foot">LeanSynth {{VERSION}}<br>Logic synthesis</div>
+  </aside>
+  <main>
+    <noscript>Enable JavaScript to explore the report, or use the JSON and text reports.</noscript>
+    <div id="job" role="status" hidden></div>
+    <div id="notice" role="alert" hidden></div>
+    <div id="content"></div>
+  </main>
+</div>
+<dialog id="open-dialog">
+  <form id="load">
+    <div class="head"><h2>Open a run</h2><button type="button" data-close aria-label="Close">✕</button></div>
+    <p>Enter a completed output directory in this workspace. Use <code>.</code> for the workspace itself.</p>
+    <label>Output directory<input name="output" required placeholder="build/adder"></label>
+    <p class="error" role="alert"></p>
+    <button class="primary" type="submit">Open run</button>
+  </form>
+</dialog>
+<dialog id="create-dialog">
+  <form id="submit">
+    <div class="head"><h2>New synthesis run</h2><button type="button" data-close aria-label="Close">✕</button></div>
+    <p>Use trusted files inside the workspace. Synthesis uses the bundled block constraints.</p>
+    <label>Input file<input name="input" required placeholder="examples/adder2/nand.txt">
+      <small>NAND text, Verilog, SystemVerilog or hardware JSON</small>
+    </label>
+    <label>Top module <small>for RTL</small><input name="top" pattern="[A-Za-z_][A-Za-z0-9_$]*" placeholder="adder"></label>
+    <label>New output directory<input name="output" required placeholder="build/adder"></label>
+    <div class="tech">
+      <label>Technology library
+        <select id="tech-mode" aria-controls="tech-file tech-liberty tech-corner">
+          <option value="">Bundled SKY130 HD</option>
+          <option value="technology">Technology file (.toml)</option>
+          <option value="liberty">Liberty files</option>
+          <option value="corner">Named corners</option>
+        </select>
+      </label>
+      <label id="tech-file" hidden>Technology file
+        <input disabled name="technology" placeholder="technology/library.toml" required>
+        <small>Library paths are relative to the TOML file.</small>
+      </label>
+      <label id="tech-liberty" hidden>Liberty files
+        <textarea disabled name="liberty" required rows="3" spellcheck="false" placeholder="lib/slow.lib&#10;lib/fast.lib.gz"></textarea>
+        <small>Enter one file per line. Each file defines one corner.</small>
+      </label>
+      <label id="tech-corner" hidden>Named corners
+        <textarea disabled name="corner" required rows="3" spellcheck="false" placeholder="slow=lib/slow.lib&#10;fast=lib/fast.lib"></textarea>
+        <small>Enter one NAME=path per line. Repeat a name to combine files for that corner.</small>
+      </label>
+      <label>Macro files (optional)
+        <textarea name="macro" rows="2" spellcheck="false" placeholder="lib/sram.json"></textarea>
+        <small>Use one .lib, .lib.gz or .json path per line.</small>
+      </label>
+    </div>
+    <div class="pair">
+      <label>Periods (ns)<input type="text" name="period" placeholder="8, 12, 16" value="16" required></label>
+      <label>Search effort<select name="effort"><option value="quality">Quality</option><option value="fast">Fast</option></select></label>
+      <label>Search steps<input type="number" name="steps" min="32" max="48" value="48" required></label>
+    </div>
+    <div class="pair">
+      <label>Threads<input type="number" min="1" max="32" name="threads" value="1" required></label>
+      <label class="row"><input type="checkbox" name="verify">Check equivalence</label>
+    </div>
+    <div class="pair">
+      <label>Objective<select name="objective"><option value="balanced">Balanced</option><option value="area">Area</option><option value="delay">Delay</option><option value="pareto">Pareto</option></select></label>
+      <label><span id="area-caption">Area cap (µm²)</span><input type="number" min="0.000001" step="any" name="area" placeholder="—"></label>
+    </div>
+    <label>Search variant
+      <select id="variant" name="variant" aria-describedby="variant-hint">
+        <option value="full" selected>Full search</option>
+        <option value="no_seeds">Skip expanded initial population</option>
+        <option value="no_path">Disable protected search path</option>
+        <option value="no_reward">Disable fixed-area reward</option>
+        <option value="no_critical">Skip critical-path rewrites</option>
+        <option value="no_sharing">Skip sharing rewrites</option>
+        <option value="no_recovery">Skip area recovery</option>
+        <option value="no_compete">Disable adaptive competition</option>
+        <option value="no_both">Skip critical rewrites and competition</option>
+      </select>
+      <small id="variant-hint" aria-live="polite"></small>
+    </label>
+    <div class="pair">
+      <label>Theorem search
+        <select name="theorem" aria-describedby="theorem-hint">
+          <option value="off" selected>Off</option>
+          <option value="auto">Automatic</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+        <small id="theorem-hint" aria-live="polite"></small>
+      </label>
+      <label>Disable one component
+        <select name="theorem_disable" disabled>
+          <option value="none" selected>None</option>
+          <option value="predict">Post-mapping gain prediction</option>
+          <option value="budget">Adaptive decision allocation</option>
+          <option value="word">Extended word-level RTL rewrites</option>
+          <option value="exact">Exact cover costing for shared logic</option>
+          <option value="calibrate">Calibration by structure class</option>
+          <option value="archive">Extra nondominated candidates across periods</option>
+          <option value="compiler">Rule compiler</option>
+          <option value="egraph">E-graph</option>
+          <option value="extract">Multi-objective extraction</option>
+          <option value="compete">Theorem competition</option>
+          <option value="learn">Learned rule ranking</option>
+          <option value="reuse">Proof and counterexample reuse</option>
+        </select>
+      </label>
+    </div>
+    <p class="error" role="alert"></p>
+    <button class="primary" type="submit">Run synthesis</button>
+  </form>
+</dialog>
+<script type="application/json" id="data">/*PAYLOAD*/</script>
+<script>/*APPLICATION*/</script>
+</body>
+</html>

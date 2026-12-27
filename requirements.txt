@@ -1,0 +1,2 @@
+numpy>=1.21.5
+tomli>=1.2; python_version < "3.11"

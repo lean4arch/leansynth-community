@@ -1,0 +1,9 @@
+LeanSynth
+Version 1.8.0
+
+The LeanSynth frontend, mapping and search software is provided under
+the Apache License, Version 2.0. See LICENSE.
+
+This distribution includes modified Liberty timing views derived from
+the SkyWater SKY130 high-density standard cell library. Upstream source
+revisions, modifications and license copies are listed in THIRD_PARTY.md.

@@ -1,0 +1,19 @@
+{
+  "name": "DemoRam8x4",
+  "depth": 8,
+  "width": 4,
+  "area_um2": 12.5,
+  "latency": 1,
+  "collision": "hold",
+  "ports": [
+    {
+      "kind": "rw",
+      "clock": "CK",
+      "write": "WEN",
+      "write_positive": false,
+      "addr": "A",
+      "din": "D",
+      "dout": "Q"
+    }
+  ]
+}

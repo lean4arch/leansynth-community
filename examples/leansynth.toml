@@ -1,0 +1,23 @@
+# Paths are relative to this file. Example sources are bundled.
+[design]
+sources = ["adder2/nand.txt"]
+top = "top"
+output = "../build/project"
+
+[technology]
+library = "sky130hd"
+corners = ["ss", "tt", "ff"]
+
+[constraints]
+sdc = "../src/block.sdc"
+periods = [8, 16, 20]
+
+[search]
+objective = "pareto"
+effort = "high"
+threads = 2
+budget = "30m"
+
+[verification]
+equivalence = true
+require_timing = true

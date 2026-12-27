@@ -1,0 +1,25 @@
+# Locally generated runs and binaries
+/build/
+/dist/
+/src/bin/
+/src/timing/sta77
+/src/.polish80/
+/lean/build/
+/lean/.lake/
+*.olean
+*.ilean
+*.o
+*.so
+*.exe
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+.DS_Store
+.idea/
+/leansynth-demo.*/

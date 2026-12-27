@@ -1,0 +1,30 @@
+{
+  "top": "scratchpad",
+  "inputs": {
+    "clk": 1,
+    "we": 1,
+    "addr": 3,
+    "data": 8
+  },
+  "outputs": {
+    "out_data": 8
+  },
+  "memories": [
+    {
+      "depth": 8,
+      "width": 8,
+      "latency": 1,
+      "collision": "hold",
+      "ports": [
+        {
+          "kind": "rw",
+          "clock": "clk",
+          "write": "we",
+          "addr": "addr",
+          "din": "data",
+          "dout": "out_data"
+        }
+      ]
+    }
+  ]
+}
