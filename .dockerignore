@@ -1,0 +1,8 @@
+.git
+.git/**
+.env
+.env.*
+**/__pycache__
+/build
+/dist
+/leansynth-demo.*

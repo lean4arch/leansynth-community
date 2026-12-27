@@ -1,0 +1,7 @@
+metric,other,total,full_feasible,other_feasible,both_feasible,full_wins,ties,full_losses,full_vs_other_gm_pct
+min_area_at_limit,no_critical,120,77,77,77,2,74,1,-0.00154615686581705
+min_delay,no_critical,20,20,20,20,7,4,9,-0.4653201940509666
+min_area_at_limit,no_compete,120,77,77,77,2,75,0,-0.00038543612905783675
+min_delay,no_compete,20,20,20,20,4,12,4,-0.0105728258336657
+min_area_at_limit,no_both,120,77,77,77,2,74,1,-0.0013296993989442285
+min_delay,no_both,20,20,20,20,7,4,9,-0.5889908679250877

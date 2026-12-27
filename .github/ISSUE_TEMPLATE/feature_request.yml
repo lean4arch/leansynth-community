@@ -1,0 +1,22 @@
+name: Request a feature
+description: Propose a reusable improvement to synthesis or the user interfaces.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to do?
+      description: Describe the engineering task and the current limitation. Use shareable examples.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+      description: Show the desired command, API call or GUI action. Identify existing scripts that should keep working.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How would you check the result?
+      description: Suggest a small test, observable output or matched benchmark comparison.

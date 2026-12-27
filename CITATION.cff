@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and record the version and synthesis constraints."
+title: LeanSynth
+type: software
+version: "1.8.0"
+authors:
+  - name: LeanSynth contributors
+repository-code: "https://github.com/lean4arch/leansynth-community"
+license: Apache-2.0
+keywords:
+  - logic synthesis
+  - technology mapping
+  - theorem proving
+  - hardware design

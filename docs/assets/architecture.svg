@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 535" width="1120" height="535" role="img" aria-labelledby="title desc">
+  <title id="title">LeanSynth synthesis flow</title>
+  <desc id="desc">Lean 4 lowers combinational RTL or the logic between state boundaries. Native NAND graphs enter directly. Timing feedback guides cut mapping. A separate binder connects state cells and SRAMs in a wrapper. Timing and equivalence checks cover combinational logic only.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486987"/></marker>
+    <marker id="feedback" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#05796f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="533" rx="14" fill="#f8fbff" stroke="#cbd8e5" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <path d="M24 70H1096 M24 473H1096" stroke="#c8d6e5" stroke-width="1.5"/>
+    <text x="25" y="45" font-size="21" font-weight="700" fill="#133966" text-anchor="start">Project inputs</text>
+    <text x="309" y="45" font-size="19" font-weight="400" fill="#364e6b" text-anchor="start">Clock periods  ·  SDC  ·  Search budget  ·  Liberty views  ·  SRAM contracts</text>
+    <rect x="24" y="87" width="212" height="80" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <rect x="24" y="181" width="212" height="80" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <rect x="24" y="351" width="212" height="100" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <text x="130" y="120" font-size="19" font-weight="700" fill="#133966" text-anchor="middle">Combinational RTL</text>
+    <text x="130" y="147" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Lean 4 → NAND</text>
+    <text x="130" y="214" font-size="19" font-weight="700" fill="#133966" text-anchor="middle">Native NAND graph</text>
+    <text x="130" y="241" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Direct input</text>
+    <text x="130" y="393" font-size="20" font-weight="700" fill="#133966" text-anchor="middle">Stateful design</text>
+    <text x="130" y="422" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">RTL or JSON</text>
+    <rect x="310" y="105" width="214" height="137" rx="10" fill="#e1f5f1" stroke="#56af9e" stroke-width="1.6"/>
+    <text x="417" y="144" font-size="22" font-weight="700" fill="#005d54" text-anchor="middle">Logic search</text>
+    <text x="417" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Rank actions</text>
+    <text x="417" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Update policy</text>
+    <rect x="570" y="105" width="246" height="137" rx="10" fill="#e1f5f1" stroke="#56af9e" stroke-width="1.6"/>
+    <text x="693" y="144" font-size="22" font-weight="700" fill="#005d54" text-anchor="middle">Mapping &amp; STA</text>
+    <text x="693" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Cuts and joint outputs</text>
+    <text x="693" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Multi-corner NLDM</text>
+    <rect x="872" y="105" width="224" height="137" rx="10" fill="#fff" stroke="#a7bed3" stroke-width="1.6"/>
+    <text x="984" y="144" font-size="22" font-weight="700" fill="#133966" text-anchor="middle">Project outputs</text>
+    <text x="984" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Area–delay frontier</text>
+    <text x="984" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Netlist and report</text>
+    <rect x="310" y="351" width="506" height="100" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <text x="563" y="381" font-size="20" font-weight="700" fill="#133966" text-anchor="middle">State and SRAM binding</text>
+    <text x="563" y="409" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Flip-flops, latches and clock gates</text>
+    <text x="563" y="433" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">SRAM width lanes and depth banks</text>
+    <g fill="none" stroke="#486987" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M236 127H256V137H305"/>
+      <path d="M236 221H256V173H305"/>
+      <path d="M236 401H305"/>
+      <path d="M275 401V209H305"/>
+      <path d="M524 173H565"/>
+      <path d="M816 173H867"/>
+      <path d="M816 401H984V247"/>
+    </g>
+    <circle cx="275" cy="401" r="4.5" fill="#486987"/>
+    <path d="M693 242V267Q693 279 681 279H429Q417 279 417 267V247" stroke="#05796f" stroke-width="2.8" fill="none" marker-end="url(#feedback)"/>
+    <text x="258" y="301" font-size="17" font-weight="600" fill="#133966" text-anchor="end">Boundary logic</text>
+    <text x="258" y="324" font-size="17" font-weight="400" fill="#364e6b" text-anchor="end">Lean 4 → NAND</text>
+    <text x="590" y="315" font-size="17" font-weight="600" fill="#005d54" text-anchor="middle">Area, slack and electrical checks guide the next action</text>
+    <text x="902" y="385" font-size="17" font-weight="600" fill="#133966" text-anchor="middle">Wrapper</text>
+    <text x="560" y="511" font-size="18" font-weight="600" fill="#133966" text-anchor="middle">For stateful designs, timing and equivalence checks cover only the combinational boundaries.</text>
+  </g>
+</svg>

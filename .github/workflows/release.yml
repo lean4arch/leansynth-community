@@ -1,0 +1,130 @@
+name: Validate and publish private distribution
+"on":
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [validate, publish]
+        required: true
+      incoming_id:
+        type: string
+        required: true
+      sums:
+        type: string
+        description: Independently recorded digest of the signed SHA256SUMS
+        required: true
+      validation_id:
+        type: string
+        description: Successful validation on this commit for publication
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: distribution-1.8.0
+  cancel-in-progress: false
+env:
+  INCOMING_ID: ${{ inputs.incoming_id }}
+  APPROVED_SUMS: ${{ inputs.sums }}
+jobs:
+  files:
+    if: github.event.repository.private && (github.ref == 'refs/heads/main' || github.ref == 'refs/tags/v1.8.0')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require trusted repository, commit and proof results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OP: ${{ inputs.operation }}
+          REHEARSAL: ${{ inputs.validation_id }}
+        run: |
+          set -euo pipefail
+          [[ "$INCOMING_ID" =~ ^[0-9]+$ && "$APPROVED_SUMS" =~ ^[a-f0-9]{64}$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if [ "$OP" = publish ]; then
+            test "$GITHUB_REF" = refs/tags/v1.8.0
+            git -c gpg.ssh.allowedSignersFile="$PWD/tools/allowed_signers" verify-tag v1.8.0
+            python3 -B tools/privacy.py --release-tag v1.8.0
+            [[ "$REHEARSAL" =~ ^[0-9]+$ ]]
+            gh api "$repo/actions/runs/$REHEARSAL" | jq -e '.head_sha==env.GITHUB_SHA and .conclusion=="success" and .head_branch=="main" and .path==".github/workflows/release.yml" and .event=="workflow_dispatch"' >/dev/null
+            gh api "$repo/actions/runs/$REHEARSAL/jobs" | jq -e 'any(.jobs[]; .name=="offline" and .conclusion=="success")' >/dev/null
+            gh api "$repo/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" | jq -e 'any(.workflow_runs[]; .head_branch=="main" and .head_sha==env.GITHUB_SHA)' >/dev/null
+            proof=$(gh api "$repo/actions/workflows/proofs.yml/runs?branch=main&status=success" --jq '.workflow_runs[0].head_sha')
+            [[ "$proof" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$proof" "$GITHUB_SHA"
+            git diff --exit-code "$proof" "$GITHUB_SHA" -- lean src python tcl leansynth examples Makefile tools/kernel.sha256 tools/compile_rules.py tests/smoke_rtl.py tests/smoke_theorem.py .github/workflows/proofs.yml
+          else
+            test "$GITHUB_REF" = refs/heads/main
+          fi
+      - name: Get only reviewed inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/release_bot.py fetch
+      - name: Check signatures, inventories, native provenance and measurements
+        run: python3 -B .github/verify_dist.py
+      - name: Share only verified archives with the isolated installation job
+        if: inputs.operation == 'validate'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deployment-${{ inputs.sums }}
+          path: dist/LeanSynth-1.8.0-linux-x86_64.tar.gz
+          retention-days: 1
+          compression-level: 0
+      - name: Require the exact checksums reviewed during rehearsal
+        if: inputs.operation == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REHEARSAL: ${{ inputs.validation_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REHEARSAL/artifacts" | jq -e 'any(.artifacts[]; .name==("deployment-"+env.APPROVED_SUMS))' >/dev/null
+          python3 -B .github/release_bot.py publish
+  offline:
+    needs: files
+    if: inputs.operation == 'validate'
+    runs-on: ubuntu-22.04
+    permissions: {}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: deployment-${{ inputs.sums }}
+      - name: Install and test the prebuilt edition without build tools
+        run: |
+          tar -xzf LeanSynth-1.8.0-linux-x86_64.tar.gz
+          cd LeanSynth-1.8.0-linux-x86_64
+          sha256sum -c --quiet SHA256SUMS
+          ./python3 tools/install.py --prefix "$RUNNER_TEMP/install"
+          "$RUNNER_TEMP/install/leansynth-1.8.0/leansynth" --version
+          ./python3 tools/test_deploy.py .
+          ./python3 benchmarks/rtl/verify.py
+          ./python3 benchmarks/epfl/verify.py
+          ./python3 benchmarks/technology/verify.py
+      - name: Build and exercise the unprivileged container
+        run: |
+          cd LeanSynth-1.8.0-linux-x86_64
+          docker build --network=none -t leansynth:1.8.0 .
+          docker run --rm --network=none --read-only --tmpfs /tmp leansynth:1.8.0 --version
+          docker run --rm --network=none --tmpfs /work:mode=1777 --entrypoint /opt/leansynth/demo leansynth:1.8.0
+          docker save leansynth:1.8.0 | gzip -n -1 > ../LeanSynth-1.8.0-docker-amd64.tar.gz
+          cd ..
+          sha256sum LeanSynth-1.8.0-docker-amd64.tar.gz > docker.sha256
+      - name: Exercise the input lock and a real public replay
+        run: |
+          cd LeanSynth-1.8.0-linux-x86_64
+          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --prepare-only
+          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --offline --design priority --mode off
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-docker-image
+          path: |
+            LeanSynth-1.8.0-docker-amd64.tar.gz
+            docker.sha256
+          retention-days: 1
+          compression-level: 0

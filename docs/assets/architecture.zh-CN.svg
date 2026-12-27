@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 535" width="1120" height="535" role="img" aria-labelledby="title desc">
+  <title id="title">LeanSynth 综合流程</title>
+  <desc id="desc">Lean 4 将组合 RTL 或状态边界间的逻辑转换为 NAND 图，也可直接输入 NAND 图。时序反馈指导逻辑映射。独立的绑定流程把时序单元和 SRAM 接入顶层。时序与等价检查仅覆盖组合逻辑。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486987"/></marker>
+    <marker id="feedback" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#05796f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="533" rx="14" fill="#f8fbff" stroke="#cbd8e5" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <path d="M24 70H1096 M24 473H1096" stroke="#c8d6e5" stroke-width="1.5"/>
+    <text x="25" y="45" font-size="21" font-weight="700" fill="#133966" text-anchor="start">工程输入</text>
+    <text x="309" y="45" font-size="19" font-weight="400" fill="#364e6b" text-anchor="start">时钟周期　·　SDC 约束　·　搜索预算　·　Liberty 工艺库　·　SRAM 宏描述</text>
+    <rect x="24" y="87" width="212" height="80" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <rect x="24" y="181" width="212" height="80" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <rect x="24" y="351" width="212" height="100" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <text x="130" y="120" font-size="19" font-weight="700" fill="#133966" text-anchor="middle">组合 RTL</text>
+    <text x="130" y="147" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">Lean 4 → NAND 图</text>
+    <text x="130" y="214" font-size="19" font-weight="700" fill="#133966" text-anchor="middle">原生 NAND 图</text>
+    <text x="130" y="241" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">直接输入</text>
+    <text x="130" y="393" font-size="20" font-weight="700" fill="#133966" text-anchor="middle">含状态的设计</text>
+    <text x="130" y="422" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">RTL 或结构化 JSON</text>
+    <rect x="310" y="105" width="214" height="137" rx="10" fill="#e1f5f1" stroke="#56af9e" stroke-width="1.6"/>
+    <text x="417" y="144" font-size="22" font-weight="700" fill="#005d54" text-anchor="middle">逻辑搜索</text>
+    <text x="417" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">动作排序</text>
+    <text x="417" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">策略更新</text>
+    <rect x="570" y="105" width="246" height="137" rx="10" fill="#e1f5f1" stroke="#56af9e" stroke-width="1.6"/>
+    <text x="693" y="144" font-size="22" font-weight="700" fill="#005d54" text-anchor="middle">映射与时序分析</text>
+    <text x="693" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">逻辑割与多输出联合映射</text>
+    <text x="693" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">多角 NLDM</text>
+    <rect x="872" y="105" width="224" height="137" rx="10" fill="#fff" stroke="#a7bed3" stroke-width="1.6"/>
+    <text x="984" y="144" font-size="22" font-weight="700" fill="#133966" text-anchor="middle">工程输出</text>
+    <text x="984" y="179" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">面积与延迟前沿</text>
+    <text x="984" y="207" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">映射网表与报告</text>
+    <rect x="310" y="351" width="506" height="100" rx="10" fill="#edf3fc" stroke="#adc2df" stroke-width="1.6"/>
+    <text x="563" y="381" font-size="20" font-weight="700" fill="#133966" text-anchor="middle">时序单元与 SRAM 绑定</text>
+    <text x="563" y="409" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">触发器、锁存器与门控时钟</text>
+    <text x="563" y="433" font-size="18" font-weight="400" fill="#364e6b" text-anchor="middle">SRAM 位宽拼接与深度分组</text>
+    <g fill="none" stroke="#486987" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M236 127H256V137H305"/>
+      <path d="M236 221H256V173H305"/>
+      <path d="M236 401H305"/>
+      <path d="M275 401V209H305"/>
+      <path d="M524 173H565"/>
+      <path d="M816 173H867"/>
+      <path d="M816 401H984V247"/>
+    </g>
+    <circle cx="275" cy="401" r="4.5" fill="#486987"/>
+    <path d="M693 242V267Q693 279 681 279H429Q417 279 417 267V247" stroke="#05796f" stroke-width="2.8" fill="none" marker-end="url(#feedback)"/>
+    <text x="258" y="301" font-size="17" font-weight="600" fill="#133966" text-anchor="end">边界组合逻辑</text>
+    <text x="258" y="324" font-size="17" font-weight="400" fill="#364e6b" text-anchor="end">Lean 4 → NAND 图</text>
+    <text x="590" y="315" font-size="17" font-weight="600" fill="#005d54" text-anchor="middle">面积、时序裕量与电气检查结果指导下一步搜索</text>
+    <text x="902" y="385" font-size="17" font-weight="600" fill="#133966" text-anchor="middle">顶层封装</text>
+    <text x="560" y="511" font-size="18" font-weight="600" fill="#133966" text-anchor="middle">含状态设计的时序与等价检查仅覆盖组合逻辑边界，完整时序与时序等价性需另行验证。</text>
+  </g>
+</svg>

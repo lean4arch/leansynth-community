@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">LeanSynth</title>
+  <desc id="desc">An L-shaped trace branches into two logic paths.</desc>
+  <rect x="0" y="0" width="128" height="128" rx="27" fill="#102e50"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 26V88Q30 99 41 99H98" stroke="#f6fbff" stroke-width="10"/>
+    <path d="M30 71H54V44H94M54 71H91" stroke="#51e1ca" stroke-width="8"/>
+    <circle cx="30" cy="71" r="6" fill="#51e1ca"/>
+    <circle cx="95" cy="44" r="8" fill="#102e50" stroke="#51e1ca" stroke-width="6"/>
+    <circle cx="91" cy="71" r="5" fill="#51e1ca"/>
+    <circle cx="30" cy="26" r="5" fill="#f6fbff"/>
+  </g>
+</svg>

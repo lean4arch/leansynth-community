@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 216" width="1120" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">LeanSynth</title>
+  <desc id="desc">LeanSynth 1.8.0. The four NAND gates on the right implement the XOR example.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0.25"><stop stop-color="#091d38"/><stop offset="1" stop-color="#10395a"/></linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#87bbeb" opacity=".22"/></pattern>
+  </defs>
+  <rect width="1120" height="216" rx="16" fill="url(#ink)"/>
+  <rect x="544" y="0" width="572" height="216" rx="16" fill="url(#dots)"/>
+  <g transform="translate(34 44)">
+  <rect x="0" y="0" width="128" height="128" rx="27" fill="#102e50"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 26V88Q30 99 41 99H98" stroke="#f6fbff" stroke-width="10"/>
+    <path d="M30 71H54V44H94M54 71H91" stroke="#51e1ca" stroke-width="8"/>
+    <circle cx="30" cy="71" r="6" fill="#51e1ca"/>
+    <circle cx="95" cy="44" r="8" fill="#102e50" stroke="#51e1ca" stroke-width="6"/>
+    <circle cx="91" cy="71" r="5" fill="#51e1ca"/>
+    <circle cx="30" cy="26" r="5" fill="#f6fbff"/>
+  </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f4fbff">
+    <text x="190" y="108" font-size="70" font-weight="700" letter-spacing="-2.5">LeanSynth</text>
+    <g font-size="16" font-weight="600">
+      <rect x="193" y="130" width="81" height="30" rx="6" fill="#143e59" stroke="#39798a"/>
+      <text x="233.5" y="151" text-anchor="middle" fill="#80efda">v1.8.0</text>
+      <text x="296" y="151" fill="#cfdef1" letter-spacing="1.35">LEAN 4</text>
+      <circle cx="380" cy="145" r="2.2" fill="#5bd5c5"/>
+      <text x="399" y="151" fill="#cfdef1" letter-spacing="1.35">LIBERTY</text>
+    </g>
+  </g>
+  <g stroke="#80b4e8" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M604 43H795M642 43V98H690M604 173H795M642 173V118H690"/>
+    <path d="M741 108H767M767 63H795M767 63V153H795" stroke="#61e2c9"/>
+    <path d="M846 53H883V98H921M846 163H883V118H921M972 108H1020"/>
+    <g fill="#9ac8f5" stroke="none"><circle cx="642" cy="43" r="5"/><circle cx="642" cy="173" r="5"/><circle cx="767" cy="108" r="5" fill="#61e2c9"/></g>
+    <g stroke="#75ead5" fill="#113a56">
+    <g transform="translate(690 108)"><path d="M0 -20H19A20 20 0 0 1 19 20H0Z"/><circle cx="45" cy="0" r="6"/></g>
+    <g transform="translate(795 53)"><path d="M0 -20H19A20 20 0 0 1 19 20H0Z"/><circle cx="45" cy="0" r="6"/></g>
+    <g transform="translate(795 163)"><path d="M0 -20H19A20 20 0 0 1 19 20H0Z"/><circle cx="45" cy="0" r="6"/></g>
+    <g transform="translate(921 108)"><path d="M0 -20H19A20 20 0 0 1 19 20H0Z"/><circle cx="45" cy="0" r="6"/></g>
+    </g>
+  </g>
+  <g fill="#ddf6ff" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="20">
+    <text x="577" y="50">A</text><text x="577" y="180">B</text>
+    <text x="1033" y="115">A</text><text x="1076" y="115">B</text>
+    <g stroke="#ddf6ff" fill="none" stroke-width="1.8"><circle cx="1061" cy="108" r="8"/><path d="M1053 108h16m-8 -8v16"/></g>
+  </g>
+</svg>

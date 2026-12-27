@@ -1,0 +1,50 @@
+name: Report a bug
+description: Reproduce a build, interface, correctness or performance problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. For suspected vulnerabilities follow SECURITY.md.
+        Use a minimal design you can redistribute. Remove private paths, credentials,
+        libraries and report links that contain access tokens.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and platform
+      description: Include the release or commit, deployment type, OS and CPU architecture.
+      placeholder: LeanSynth 1.0.0, prebuilt archive, Ubuntu 22.04, x86-64
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Entry point
+      options:
+        - Source build
+        - Linux deployment
+        - CLI
+        - Web GUI or offline report
+        - Tcl
+        - Python
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest reproducer
+      description: List the input, commands, timing constraints and budget. Use a bundled example if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and observed results
+      description: Include any exit status, concise diagnostic or differing output.
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: For regressions
+      description: Give both revisions, measurement method, repeated times and the number of completed actions. Include failed runs.

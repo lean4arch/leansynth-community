@@ -1,0 +1,55 @@
+name: Community checks
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check contribution privacy and release boundaries
+        run: |
+          python3 -B tools/privacy.py --source --history
+          python3 -B -m unittest discover -s tests -p test_privacy.py
+          python3 -B tools/check_kernel.py
+          python3 -B tools/compile_rules.py --offline
+          python3 -B benchmarks/technology/verify.py
+          python3 -B benchmarks/rtl/verify.py
+          python3 -B benchmarks/epfl/verify.py
+          python3 -B benchmarks/epfl/plot_frontier.py --check
+      - name: Set up build dependencies and verify locked wheels
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y g++ make tcl python3 python3-venv python3-numpy python3-tomli berkeley-abc iverilog
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/locked"
+          "$RUNNER_TEMP/locked/bin/pip" install --only-binary=:all: --require-hashes -r requirements-linux.lock
+          "$RUNNER_TEMP/locked/bin/python" -c 'import numpy, tomli'
+      - name: Run the frozen backend and both API examples
+        run: |
+          export PATH="/usr/bin:/bin:$PATH"
+          make -j2
+          make check
+          ./leansynth doctor --strict
+          PYTHONPATH=python python3 -B examples/api/run.py
+          tclsh examples/api/run.tcl
+          cmp build/api-python/mapped.v build/api-tcl/mapped.v
+      - name: Check both archives and the extracted source tree
+        run: |
+          make PYTHON=/usr/bin/python3 dist
+          (cd dist && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 -B tools/privacy.py dist/*.zip dist/*.tar.gz dist/*.sha256 dist/SHA256SUMS
+          tar -xzf dist/LeanSynth-1.8.0.tar.gz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/LeanSynth-1.8.0"
+          sha256sum -c --quiet SHA256SUMS
+          make check-kernel
+          test -x leansynth
+          test -x demo
+          ./leansynth --version

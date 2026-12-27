@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 740" width="1160" height="740" role="img" aria-labelledby="title">
+<title id="title">LeanSynth 1.8.0 · Area–delay frontiers · SKY130 HD · TT</title>
+<rect width="1160" height="740" rx="12" fill="#f9fbfe"/>
+<g font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<text x="30" y="40" fill="#153352" text-anchor="start" font-size="26" font-weight="700">Area–delay frontiers</text>
+<text x="1130" y="39" fill="#465e76" text-anchor="end" font-size="18" font-weight="700">LeanSynth 1.8.0   /   SKY130 HD   /   OpenSTA TT</text>
+<circle cx="40" cy="77" r="6" fill="#274f92" stroke="white"/>
+<text x="56" y="83" fill="#153352" text-anchor="start" font-size="17" font-weight="400">Shared point</text>
+<rect x="230" y="72" width="10" height="10" fill="white" stroke="#bf5713" stroke-width="3"/>
+<text x="251" y="83" fill="#153352" text-anchor="start" font-size="17" font-weight="400">Original only</text>
+<path d="M430 69l8 8 -8 8 -8 -8Z" fill="#007b71" stroke="white"/>
+<text x="446" y="83" fill="#153352" text-anchor="start" font-size="17" font-weight="400">Reselected only</text>
+<text x="1130" y="83" fill="#465e76" text-anchor="end" font-size="17" font-weight="400">X axis · Cell area (µm²)   /   Y axis · TT delay (ns)</text>
+<path d="M30 104L1130 104" stroke="#dbe4ef" />
+<text x="34" y="142" fill="#153352" text-anchor="start" font-size="21" font-weight="700">AddModule</text>
+<text x="541" y="142" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">XiangShan</text>
+<path d="M92 164L92 311" stroke="#dbe4ef" />
+<text x="92" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1200</text>
+<path d="M241.667 164L241.667 311" stroke="#dbe4ef" />
+<text x="241.667" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1700</text>
+<path d="M391.333 164L391.333 311" stroke="#dbe4ef" />
+<text x="391.333" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">2200</text>
+<path d="M541 164L541 311" stroke="#dbe4ef" />
+<text x="541" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">2700</text>
+<path d="M92 311L541 311" stroke="#dbe4ef" />
+<text x="80" y="317" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">0</text>
+<path d="M92 262L541 262" stroke="#dbe4ef" />
+<text x="80" y="268" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">9</text>
+<path d="M92 213L541 213" stroke="#dbe4ef" />
+<text x="80" y="219" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">18</text>
+<path d="M92 164L541 164" stroke="#dbe4ef" />
+<text x="80" y="170" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">27</text>
+<path d="M113.318 179.563H191.594V238.706" fill="none" stroke="#274f92" stroke-width="2.3"/>
+<path d="M191.594 238.706H360.505V288.014" fill="none" stroke="#274f92" stroke-width="2.3"/>
+<path d="M360.505 288.014H466.871V298.711" fill="none" stroke="#bf5713" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M466.871 298.711H506.196V299.683" fill="none" stroke="#bf5713" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M360.505 288.014H410.317V294.088" fill="none" stroke="#007b71" stroke-width="2.3"/>
+<path d="M410.317 294.088H519.304V300.182" fill="none" stroke="#007b71" stroke-width="2.3"/>
+<circle cx="113.318" cy="179.563" r="6" fill="#274f92" stroke="white"/>
+<circle cx="191.594" cy="238.706" r="6" fill="#274f92" stroke="white"/>
+<circle cx="360.505" cy="288.014" r="6" fill="#274f92" stroke="white"/>
+<path d="M410.317 286.088l8 8 -8 8 -8 -8Z" fill="#007b71" stroke="white"/>
+<rect x="461.871" y="293.711" width="10" height="10" fill="white" stroke="#bf5713" stroke-width="3"/>
+<rect x="501.196" y="294.683" width="10" height="10" fill="white" stroke="#bf5713" stroke-width="3"/>
+<path d="M519.304 292.182l8 8 -8 8 -8 -8Z" fill="#007b71" stroke="white"/>
+<text x="604" y="142" fill="#153352" text-anchor="start" font-size="21" font-weight="700">RotateLeftShiftModule</text>
+<text x="1111" y="142" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">XiangShan</text>
+<path d="M662 164L662 311" stroke="#dbe4ef" />
+<text x="662" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">3797</text>
+<path d="M774.25 164L774.25 311" stroke="#dbe4ef" />
+<text x="774.25" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">3800</text>
+<path d="M886.5 164L886.5 311" stroke="#dbe4ef" />
+<text x="886.5" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">3803</text>
+<path d="M998.75 164L998.75 311" stroke="#dbe4ef" />
+<text x="998.75" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">3806</text>
+<path d="M1111 164L1111 311" stroke="#dbe4ef" />
+<text x="1111" y="336" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">3809</text>
+<path d="M662 311L1111 311" stroke="#dbe4ef" />
+<text x="650" y="317" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.5</text>
+<path d="M662 262L1111 262" stroke="#dbe4ef" />
+<text x="650" y="268" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.65</text>
+<path d="M662 213L1111 213" stroke="#dbe4ef" />
+<text x="650" y="219" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.8</text>
+<path d="M662 164L1111 164" stroke="#dbe4ef" />
+<text x="650" y="170" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.95</text>
+<path d="M723.483 199.628H1004.38V286.539" fill="none" stroke="#bf5713" stroke-width="2.3" stroke-dasharray="6 4"/>
+<circle cx="723.483" cy="199.628" r="6" fill="#274f92" stroke="white"/>
+<rect x="999.377" y="281.539" width="10" height="10" fill="white" stroke="#bf5713" stroke-width="3"/>
+<text x="34" y="388" fill="#153352" text-anchor="start" font-size="21" font-weight="700">priority</text>
+<text x="541" y="388" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">EPFL</text>
+<path d="M92 410L92 557" stroke="#dbe4ef" />
+<text x="92" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1250</text>
+<path d="M241.667 410L241.667 557" stroke="#dbe4ef" />
+<text x="241.667" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1400</text>
+<path d="M391.333 410L391.333 557" stroke="#dbe4ef" />
+<text x="391.333" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1550</text>
+<path d="M541 410L541 557" stroke="#dbe4ef" />
+<text x="541" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">1700</text>
+<path d="M92 557L541 557" stroke="#dbe4ef" />
+<text x="80" y="563" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1</text>
+<path d="M92 508L541 508" stroke="#dbe4ef" />
+<text x="80" y="514" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">3.5</text>
+<path d="M92 459L541 459" stroke="#dbe4ef" />
+<text x="80" y="465" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">6</text>
+<path d="M92 410L541 410" stroke="#dbe4ef" />
+<text x="80" y="416" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">8.5</text>
+<path d="M131.898 428.342H181.835V462.242" fill="none" stroke="#274f92" stroke-width="2.3"/>
+<path d="M181.835 462.242H503.927V542.307" fill="none" stroke="#274f92" stroke-width="2.3"/>
+<circle cx="131.898" cy="428.342" r="6" fill="#274f92" stroke="white"/>
+<circle cx="181.835" cy="462.242" r="6" fill="#274f92" stroke="white"/>
+<circle cx="503.927" cy="542.307" r="6" fill="#274f92" stroke="white"/>
+<text x="604" y="388" fill="#153352" text-anchor="start" font-size="21" font-weight="700">router</text>
+<text x="1111" y="388" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">EPFL</text>
+<path d="M662 410L662 557" stroke="#dbe4ef" />
+<text x="662" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">465</text>
+<path d="M811.667 410L811.667 557" stroke="#dbe4ef" />
+<text x="811.667" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">480</text>
+<path d="M961.333 410L961.333 557" stroke="#dbe4ef" />
+<text x="961.333" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">495</text>
+<path d="M1111 410L1111 557" stroke="#dbe4ef" />
+<text x="1111" y="582" fill="#465e76" text-anchor="middle" font-size="16" font-weight="400">510</text>
+<path d="M662 557L1111 557" stroke="#dbe4ef" />
+<text x="650" y="563" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.2</text>
+<path d="M662 508L1111 508" stroke="#dbe4ef" />
+<text x="650" y="514" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">1.6</text>
+<path d="M662 459L1111 459" stroke="#dbe4ef" />
+<text x="650" y="465" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">2</text>
+<path d="M662 410L1111 410" stroke="#dbe4ef" />
+<text x="650" y="416" fill="#465e76" text-anchor="end" font-size="16" font-weight="400">2.4</text>
+<path d="M716.391 435.891H991.043V531.278" fill="none" stroke="#274f92" stroke-width="2.3"/>
+<circle cx="716.391" cy="435.891" r="6" fill="#274f92" stroke="white"/>
+<circle cx="991.043" cy="531.278" r="6" fill="#274f92" stroke="white"/>
+<path d="M30 589L1130 589" stroke="#dbe4ef" />
+<text x="32" y="627" fill="#153352" text-anchor="start" font-size="19" font-weight="700">One shared point at all six targets</text>
+<circle cx="42" cy="663" r="6" fill="#274f92" stroke="white"/>
+<text x="58" y="669" fill="#153352" text-anchor="start" font-size="18" font-weight="700">ConditionalZeroModule</text>
+<text x="308" y="669" fill="#153352" text-anchor="start" font-size="17" font-weight="400">559.2864 µm²    /    1.8535 ns</text>
+<circle cx="610" cy="663" r="6" fill="#274f92" stroke="white"/>
+<text x="626" y="669" fill="#153352" text-anchor="start" font-size="18" font-weight="700">int2float</text>
+<text x="876" y="669" fill="#153352" text-anchor="start" font-size="17" font-weight="400">583.0592 µm²    /    1.2554 ns</text>
+<text x="32" y="716" fill="#465e76" text-anchor="start" font-size="16" font-weight="400">Each panel uses its own scale. Steps show the lowest measured delay under an area cap.</text>
+</g>
+</svg>

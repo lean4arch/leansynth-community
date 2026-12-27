@@ -1,0 +1,38 @@
+{
+  "AddModule": {
+    "file": "AddModule.sv",
+    "sha256": "64802392be6d16e609826c1d4cf103e72848c530cbfcdc6514422f5f666d22c2",
+    "suite": "xiangshan",
+    "top": "AddModule"
+  },
+  "ConditionalZeroModule": {
+    "file": "ConditionalZeroModule.sv",
+    "sha256": "c4ee81c106924503a4bcd2eb4a1c53ec1d4568f83d99c54f4f83eef76f157195",
+    "suite": "xiangshan",
+    "top": "ConditionalZeroModule"
+  },
+  "RotateLeftShiftModule": {
+    "file": "RotateLeftShiftModule.sv",
+    "sha256": "89acd997180b4000551aac864227b5f1f2a0023b1fb9479d3c9e7d41e51381b0",
+    "suite": "xiangshan",
+    "top": "RotateLeftShiftModule"
+  },
+  "int2float": {
+    "file": "int2float.v",
+    "sha256": "0e150d1dba8628b42f44206f74a4d45138da50e7e4f4c384b4530ff5f1ec5151",
+    "suite": "epfl",
+    "top": "top"
+  },
+  "priority": {
+    "file": "priority.v",
+    "sha256": "2b29f270d3f6db4cbf6307cb29d1a1192c82dd9ea08d9a8c7f8d02ef469b32f5",
+    "suite": "epfl",
+    "top": "top"
+  },
+  "router": {
+    "file": "router.v",
+    "sha256": "a1f59949ea3077a2e04a75a5c7379a5936e6290703be642ae38b09b11871fa35",
+    "suite": "epfl",
+    "top": "top"
+  }
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="664" viewBox="0 0 1130 664" role="img">
+<title>Five Liberty libraries at equal search budgets</title>
+<rect width="1130" height="664" fill="#fff"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="24" y="37" font-size="27" fill="#152f51" font-weight="700" text-anchor="start">Five libraries at a fixed search budget</text>
+<text x="1104" y="36" font-size="18" fill="#44617b" font-weight="400" text-anchor="end">TT  /  6 periods  /  48 steps per period</text>
+<rect x="18" y="61" width="1094" height="44" rx="5" fill="#eef4fa"/>
+<text x="32" y="90" font-size="19" fill="#152f51" font-weight="700" text-anchor="start">EPFL · 20 circuits</text>
+<text x="343" y="90" font-size="18" fill="#44617b" font-weight="700" text-anchor="end">Area¹</text>
+<text x="390" y="90" font-size="18" fill="#235fa6" font-weight="700" text-anchor="start">Delay  ·  0–25 ns</text>
+<text x="798" y="90" font-size="18" fill="#007565" font-weight="700" text-anchor="start">All checks met  ·  0–100%</text>
+<text x="32" y="139" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">SKY130 HD</text>
+<text x="343" y="139" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">17,952.51</text>
+<rect x="390" y="127" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="127" width="116.97" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="139" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">11.558</text>
+<rect x="798" y="127" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="127" width="97.65" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="139" font-size="19" fill="#007565" font-weight="600" text-anchor="end">62 / 120</text>
+<text x="32" y="182" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">SKY130 HS</text>
+<text x="343" y="182" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">23,906.04</text>
+<rect x="390" y="170" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="170" width="96.14" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="182" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">9.500</text>
+<rect x="798" y="170" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="170" width="100.80" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="182" font-size="19" fill="#007565" font-weight="600" text-anchor="end">64 / 120</text>
+<text x="32" y="225" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">GF180MCU 9T</text>
+<text x="343" y="225" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">77,043.15</text>
+<rect x="390" y="213" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="213" width="252.21" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="225" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">24.922</text>
+<rect x="798" y="213" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="213" width="81.90" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="225" font-size="19" fill="#007565" font-weight="600" text-anchor="end">52 / 120</text>
+<text x="32" y="268" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">Nangate45</text>
+<text x="343" y="268" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">3,562.97</text>
+<rect x="390" y="256" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="256" width="33.52" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="268" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">3.313</text>
+<rect x="798" y="256" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="256" width="91.35" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="268" font-size="19" fill="#007565" font-weight="600" text-anchor="end">58 / 120</text>
+<text x="32" y="311" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">ASAP7 RVT</text>
+<text x="343" y="311" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">251.80</text>
+<rect x="390" y="299" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="299" width="29.13" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="311" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">2.879</text>
+<rect x="798" y="299" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="299" width="89.77" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="311" font-size="19" fill="#007565" font-weight="600" text-anchor="end">57 / 120</text>
+<rect x="18" y="335" width="1094" height="44" rx="5" fill="#eef4fa"/>
+<text x="32" y="364" font-size="19" fill="#152f51" font-weight="700" text-anchor="start">XiangShan · 13 blocks</text>
+<text x="343" y="364" font-size="18" fill="#44617b" font-weight="700" text-anchor="end">Area¹</text>
+<text x="390" y="364" font-size="18" fill="#235fa6" font-weight="700" text-anchor="start">Delay  ·  0–6 ns</text>
+<text x="798" y="364" font-size="18" fill="#007565" font-weight="700" text-anchor="start">All checks met  ·  0–100%</text>
+<text x="32" y="413" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">SKY130 HD</text>
+<text x="343" y="413" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">3,509.55</text>
+<rect x="390" y="401" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="401" width="114.70" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="413" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">2.720</text>
+<rect x="798" y="401" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="401" width="169.62" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="413" font-size="19" fill="#007565" font-weight="600" text-anchor="end">70 / 78</text>
+<text x="32" y="456" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">SKY130 HS</text>
+<text x="343" y="456" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">4,655.59</text>
+<rect x="390" y="444" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="444" width="80.61" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="456" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">1.912</text>
+<rect x="798" y="444" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="444" width="157.50" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="456" font-size="19" fill="#007565" font-weight="600" text-anchor="end">65 / 78</text>
+<text x="32" y="499" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">GF180MCU 9T</text>
+<text x="343" y="499" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">14,335.39</text>
+<rect x="390" y="487" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="487" width="220.96" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="499" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">5.240</text>
+<rect x="798" y="487" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="487" width="159.92" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="499" font-size="19" fill="#007565" font-weight="600" text-anchor="end">66 / 78</text>
+<text x="32" y="542" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">Nangate45</text>
+<text x="343" y="542" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">696.65</text>
+<rect x="390" y="530" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="530" width="32.14" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="542" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">0.762</text>
+<rect x="798" y="530" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="530" width="159.92" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="542" font-size="19" fill="#007565" font-weight="600" text-anchor="end">66 / 78</text>
+<text x="32" y="585" font-size="19" fill="#152f51" font-weight="600" text-anchor="start">ASAP7 RVT</text>
+<text x="343" y="585" font-size="19" fill="#152f51" font-weight="400" text-anchor="end">50.39</text>
+<rect x="390" y="573" width="253.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="390" y="573" width="26.61" height="12" rx="3" fill="#235fa6"/>
+<text x="735" y="585" font-size="19" fill="#235fa6" font-weight="600" text-anchor="end">0.631</text>
+<rect x="798" y="573" width="189.00" height="12" rx="3" fill="#e9eff5"/>
+<rect x="798" y="573" width="130.85" height="12" rx="3" fill="#007565"/>
+<text x="1095" y="585" font-size="19" fill="#007565" font-weight="600" text-anchor="end">54 / 78</text>
+<text x="26" y="623" font-size="17" fill="#44617b" font-weight="400" text-anchor="start">¹ Area uses native library units. Area and worst delay are geometric means over all design–period pairs.</text>
+<text x="26" y="650" font-size="17" fill="#44617b" font-weight="400" text-anchor="start">Closure requires nonnegative setup and hold slack and zero electrical violations. Each panel has its own delay scale.</text>
+</g>
+</svg>

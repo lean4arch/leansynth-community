@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="486" viewBox="0 0 1120 486" role="img" aria-labelledby="title desc">
+  <title id="title">EPFL reference frontiers at 16 ns</title>
+  <desc id="desc">Dots are measured netlists. Each step gives the lowest observed worst-corner delay under an area cap.</desc>
+  <rect x="1" y="1" width="1118" height="484" rx="14" fill="#fbfdff" stroke="#cbd8e5" stroke-width="2"/>
+  <path d="M560 28V458" stroke="#d7e1ed" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <text x="45.00" y="51.00" text-anchor="start" fill="#08776c" font-size="31" font-weight="700">ctrl</text>
+    <text x="524.00" y="49.00" text-anchor="end" fill="#405670" font-size="20" font-weight="400">16 ns  ·  14 netlists</text>
+    <text x="45.00" y="87.00" text-anchor="start" fill="#405670" font-size="18" font-weight="600">Worst delay (ns)</text>
+    <path d="M90 344.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="350.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.1</text>
+    <path d="M90 308.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="314.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.2</text>
+    <path d="M90 272.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="278.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.3</text>
+    <path d="M90 236.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="242.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.4</text>
+    <path d="M90 200.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="206.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.5</text>
+    <path d="M90 164.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="170.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.6</text>
+    <path d="M90 128.00H524" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="78.00" y="134.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.7</text>
+    <path d="M122.75 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="122.75" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">340</text>
+    <path d="M204.64 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="204.64" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">360</text>
+    <path d="M286.53 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="286.53" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">380</text>
+    <path d="M368.42 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="368.42" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">400</text>
+    <path d="M450.30 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="450.30" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">420</text>
+    <path d="M90 110V344H524" stroke="#7f98b2" stroke-width="1.6" fill="none"/>
+    <text x="307.00" y="405.00" text-anchor="middle" fill="#405670" font-size="19" font-weight="600">Area cap (µm²)</text>
+    <path d="M124.09 143.43H139.46V194.27H159.95V197.04H195.81V228.58H200.93V260.51H226.55V267.79H277.78V293.84H303.39V299.85H334.13V322.01H349.50V325.68H380.23V327.02H462.20V327.67H487.81V331.10H492.94V331.16H524" fill="none" stroke="#08776c" stroke-width="2.8"/>
+    <circle cx="124.09" cy="143.43" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>340.3264 µm² · 1.657151 ns</title></circle>
+    <circle cx="139.46" cy="194.27" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>344.0800 µm² · 1.515918 ns</title></circle>
+    <circle cx="159.95" cy="197.04" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>349.0848 µm² · 1.508212 ns</title></circle>
+    <circle cx="195.81" cy="228.58" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>357.8432 µm² · 1.420600 ns</title></circle>
+    <circle cx="200.93" cy="260.51" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>359.0944 µm² · 1.331921 ns</title></circle>
+    <circle cx="226.55" cy="267.79" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>365.3504 µm² · 1.311708 ns</title></circle>
+    <circle cx="277.78" cy="293.84" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>377.8624 µm² · 1.239334 ns</title></circle>
+    <circle cx="303.39" cy="299.85" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>384.1184 µm² · 1.222636 ns</title></circle>
+    <circle cx="334.13" cy="322.01" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>391.6256 µm² · 1.161070 ns</title></circle>
+    <circle cx="349.50" cy="325.68" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>395.3792 µm² · 1.150900 ns</title></circle>
+    <circle cx="380.23" cy="327.02" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>402.8864 µm² · 1.147153 ns</title></circle>
+    <circle cx="462.20" cy="327.67" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>422.9056 µm² · 1.145353 ns</title></circle>
+    <circle cx="487.81" cy="331.10" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>429.1616 µm² · 1.135846 ns</title></circle>
+    <circle cx="492.94" cy="331.16" r="4.8" fill="#08776c" stroke="white" stroke-width="1.3"><title>430.4128 µm² · 1.135669 ns</title></circle>
+    <text x="285.00" y="457.00" text-anchor="middle" fill="#08776c" font-size="21" font-weight="700">Area +26.5%     /     Delay −31.5%</text>
+    <text x="595.00" y="51.00" text-anchor="start" fill="#2856b8" font-size="31" font-weight="700">dec</text>
+    <text x="1074.00" y="49.00" text-anchor="end" fill="#405670" font-size="20" font-weight="400">16 ns  ·  28 netlists</text>
+    <text x="595.00" y="87.00" text-anchor="start" fill="#405670" font-size="18" font-weight="600">Worst delay (ns)</text>
+    <path d="M640 344.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="350.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.1</text>
+    <path d="M640 308.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="314.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.2</text>
+    <path d="M640 272.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="278.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.3</text>
+    <path d="M640 236.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="242.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.4</text>
+    <path d="M640 200.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="206.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.5</text>
+    <path d="M640 164.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="170.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.6</text>
+    <path d="M640 128.00H1074" stroke="#d4e0ec" stroke-width="1.2"/>
+    <text x="628.00" y="134.00" text-anchor="end" fill="#405670" font-size="17" font-weight="400">1.7</text>
+    <path d="M671.45 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="671.45" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">1,170</text>
+    <path d="M759.51 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="759.51" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">1,240</text>
+    <path d="M847.57 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="847.57" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">1,310</text>
+    <path d="M935.62 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="935.62" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">1,380</text>
+    <path d="M1023.68 110V344" stroke="#e3eaf3" stroke-width="1"/>
+    <text x="1023.68" y="370.00" text-anchor="middle" fill="#405670" font-size="17" font-weight="400">1,450</text>
+    <path d="M640 110V344H1074" stroke="#7f98b2" stroke-width="1.6" fill="none"/>
+    <text x="857.00" y="405.00" text-anchor="middle" fill="#405670" font-size="19" font-weight="600">Area cap (µm²)</text>
+    <path d="M672.86 132.89H676.01V133.52H679.16V135.97H682.31V137.31H685.45V137.87H691.75V143.57H694.90V145.30H698.05V146.47H710.64V149.29H713.79V149.81H716.93V158.39H723.23V165.61H726.38V166.27H742.12V172.28H751.56V176.35H1000.25V211.28H1001.82V211.52H1003.40V211.83H1004.97V211.83H1008.12V212.16H1014.41V212.36H1017.56V216.97H1022.28V217.89H1023.86V219.23H1030.15V223.00H1031.73V227.76H1039.60V230.42H1041.17V233.50H1074" fill="none" stroke="#2856b8" stroke-width="2.8"/>
+    <circle cx="672.86" cy="132.89" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1171.1232 µm² · 1.686413 ns</title></circle>
+    <circle cx="676.01" cy="133.52" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1173.6256 µm² · 1.684672 ns</title></circle>
+    <circle cx="679.16" cy="135.97" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1176.1280 µm² · 1.677852 ns</title></circle>
+    <circle cx="682.31" cy="137.31" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1178.6304 µm² · 1.674137 ns</title></circle>
+    <circle cx="685.45" cy="137.87" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1181.1328 µm² · 1.672597 ns</title></circle>
+    <circle cx="691.75" cy="143.57" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1186.1376 µm² · 1.656738 ns</title></circle>
+    <circle cx="694.90" cy="145.30" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1188.6400 µm² · 1.651956 ns</title></circle>
+    <circle cx="698.05" cy="146.47" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1191.1424 µm² · 1.648681 ns</title></circle>
+    <circle cx="710.64" cy="149.29" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1201.1520 µm² · 1.640872 ns</title></circle>
+    <circle cx="713.79" cy="149.81" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1203.6544 µm² · 1.639425 ns</title></circle>
+    <circle cx="716.93" cy="158.39" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1206.1568 µm² · 1.615594 ns</title></circle>
+    <circle cx="723.23" cy="165.61" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1211.1616 µm² · 1.595539 ns</title></circle>
+    <circle cx="726.38" cy="166.27" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1213.6640 µm² · 1.593684 ns</title></circle>
+    <circle cx="742.12" cy="172.28" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1226.1760 µm² · 1.577004 ns</title></circle>
+    <circle cx="751.56" cy="176.35" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1233.6832 µm² · 1.565708 ns</title></circle>
+    <circle cx="1000.25" cy="211.28" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1431.3728 µm² · 1.468657 ns</title></circle>
+    <circle cx="1001.82" cy="211.52" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1432.6240 µm² · 1.468013 ns</title></circle>
+    <circle cx="1003.40" cy="211.83" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1433.8752 µm² · 1.467128 ns</title></circle>
+    <circle cx="1004.97" cy="211.83" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1435.1264 µm² · 1.467127 ns</title></circle>
+    <circle cx="1008.12" cy="212.16" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1437.6288 µm² · 1.466221 ns</title></circle>
+    <circle cx="1014.41" cy="212.36" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1442.6336 µm² · 1.465654 ns</title></circle>
+    <circle cx="1017.56" cy="216.97" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1445.1360 µm² · 1.452860 ns</title></circle>
+    <circle cx="1022.28" cy="217.89" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1448.8896 µm² · 1.450313 ns</title></circle>
+    <circle cx="1023.86" cy="219.23" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1450.1408 µm² · 1.446590 ns</title></circle>
+    <circle cx="1030.15" cy="223.00" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1455.1456 µm² · 1.436102 ns</title></circle>
+    <circle cx="1031.73" cy="227.76" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1456.3968 µm² · 1.422885 ns</title></circle>
+    <circle cx="1039.60" cy="230.42" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1462.6528 µm² · 1.415513 ns</title></circle>
+    <circle cx="1041.17" cy="233.50" r="4.8" fill="#2856b8" stroke="white" stroke-width="1.3"><title>1463.9040 µm² · 1.406938 ns</title></circle>
+    <text x="835.00" y="457.00" text-anchor="middle" fill="#2856b8" font-size="21" font-weight="700">Area +25.0%     /     Delay −16.6%</text>
+  </g>
+</svg>
