@@ -166,7 +166,7 @@ This experiment covers one library and six designs. It includes no whole-core ru
 
 ### Reproduction and historical comparison
 
-Run `python3 -B benchmarks/rtl/verify.py` to check the tables and figures. With the frontend built, `make reproduce` fetches three pinned EPFL inputs and starts fresh runs. Replaying all six designs also requires the matching XiangShan modules. The [reproduction guide](docs/reproduction.md) covers the input hashes, offline mode and exact commands.
+Run `python3 -B benchmarks/rtl/verify.py` to check the tables and figures. For a fresh run, build the frontend and install Berkeley ABC for large-circuit equivalence checks. Then `make reproduce REPLAY_ARGS=--require-abc` fetches three pinned EPFL inputs and starts synthesis. Replaying all six designs also requires the matching XiangShan modules. The [reproduction guide](docs/reproduction.md) covers the input hashes, offline mode and exact commands.
 
 The [historical five-library study](benchmarks/technology/README.md) compares LeanSynth 1.3.0 and Yosys + ABC. Eighty design–library pairs cover all six periods. Of the 480 paired targets, LeanSynth met timing on 303 and Yosys on 295. Relative to Yosys, geometric mean delay decreased 9.95% while geometric mean area increased 37.60%. The search budgets differ. These results do not measure 1.8.0.
 

@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -60,7 +61,17 @@ def main():
     p.add_argument("--mode", choices=MODES, nargs="+", default=MODES)
     p.add_argument("--offline", action="store_true")
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--require-abc", action="store_true",
+                   help="check for an external equivalence checker before starting")
     args = p.parse_args()
+    abc = shutil.which("yosys-abc") or shutil.which("berkeley-abc")
+    if not abc:
+        msg = ("Install berkeley-abc or yosys-abc for large designs. "
+               "A sampled match alone does not pass equivalence checking.")
+        if args.require_abc:
+            p.error(msg)
+        if not args.prepare_only:
+            print(msg, file=sys.stderr, flush=True)
     names = args.design or [k for k, v in LOCK.items() if v["suite"] == "epfl" or args.xiangshan_dir]
     base = args.output.resolve()
     plan = []
@@ -78,7 +89,12 @@ def main():
     for name, mode, cmd in plan:
         print(name, mode, flush=True)
         Path(cmd[-1]).parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(cmd, check=True)
+        result = subprocess.run(cmd)
+        if result.returncode == 4:
+            print(f"Verification did not pass for {name} ({mode}).", file=sys.stderr)
+            subprocess.run([str(ROOT / "leansynth"), "--json", "verify", cmd[-1]])
+        if result.returncode:
+            raise SystemExit(result.returncode)
     print(f"Completed {len(plan)} projects. Inspect each reports/periods.csv and reports/retarget.csv.")
 
 

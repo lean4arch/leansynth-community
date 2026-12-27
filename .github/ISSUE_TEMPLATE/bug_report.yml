@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. For suspected vulnerabilities follow SECURITY.md.
+        Treat issue reports as public. For suspected vulnerabilities follow SECURITY.md.
         Use a minimal design you can redistribute. Remove private paths, credentials,
         libraries and report links that contain access tokens.
   - type: input
@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version and platform
       description: Include the release or commit, deployment type, OS and CPU architecture.
-      placeholder: LeanSynth 1.0.0, prebuilt archive, Ubuntu 22.04, x86-64
+      placeholder: LeanSynth 1.8.0, prebuilt archive, Ubuntu 22.04, x86-64
     validations:
       required: true
   - type: dropdown

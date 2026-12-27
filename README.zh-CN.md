@@ -166,7 +166,7 @@ python3 -B tests/check_mapped.py examples/adder2/nand.txt build/adder/mapped.v
 
 ### 复现与历史对比
 
-运行 `python3 -B benchmarks/rtl/verify.py` 可复核以上表格与图形。构建前端后，`make reproduce` 获取三份固定版本的 EPFL 输入并启动新实验。六设计复现需要另行提供三份与摘要匹配的香山模块。[复现指南](docs/reproduction.md)给出了离线模式、输入清单及完整命令。
+运行 `python3 -B benchmarks/rtl/verify.py` 可复核以上表格与图形。重新综合时，先构建前端并安装 Berkeley ABC 以检查较大电路的等价性。运行 `make reproduce REPLAY_ARGS=--require-abc` 检查依赖、获取三份固定版本的 EPFL 输入并开始综合。六设计复现需要另行提供三份与摘要匹配的香山模块。[复现指南](docs/reproduction.md)给出了离线模式、输入清单及完整命令。
 
 [五库历史实验](benchmarks/technology/README.md)保留 LeanSynth 1.3.0 与 Yosys + ABC 的独立观测。80 组设计与工艺库组合具有六个周期的完整配对结果。在这 480 个目标上，两者分别有 303 个和 295 个满足时序。相对 Yosys，LeanSynth 的延迟几何平均值降低 9.95%，面积几何平均值增加 37.60%。两种工具的内部搜索预算不同，该结果不能外推至 1.8.0。
 

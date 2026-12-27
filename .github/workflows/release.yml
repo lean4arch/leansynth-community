@@ -74,7 +74,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: deployment-${{ inputs.sums }}
-          path: dist/LeanSynth-1.8.0-linux-x86_64.tar.gz
+          path: |
+            dist/LeanSynth-1.8.0-linux-x86_64.tar.gz
+            dist/LeanSynth-1.8.0.tar.gz
           retention-days: 1
           compression-level: 0
       - name: Require the exact checksums reviewed during rehearsal
@@ -115,11 +117,30 @@ jobs:
           docker save leansynth:1.8.0 | gzip -n -1 > ../LeanSynth-1.8.0-docker-amd64.tar.gz
           cd ..
           sha256sum LeanSynth-1.8.0-docker-amd64.tar.gz > docker.sha256
-      - name: Exercise the input lock and a real public replay
+      - name: Exercise the packaged frontend and mapper together
         run: |
+          testroot="$RUNNER_TEMP/install/leansynth-1.8.0"
+          tar xzf LeanSynth-1.8.0.tar.gz -C "$testroot" --strip-components=1 \
+            LeanSynth-1.8.0/tests/test_sequential.py LeanSynth-1.8.0/tests/smoke91.py
+          cd "$testroot"
+          ./python3 -B - <<'PY'
+          import unittest, sys
+          sys.path[:0] = ["src", "tests"]
+          import test_sequential
+          suite = unittest.defaultTestLoader.loadTestsFromModule(test_sequential)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          assert result.testsRun > 0 and not result.skipped and result.wasSuccessful()
+          PY
+          ./python3 -B tests/smoke91.py
+          sha256sum --quiet -c SHA256SUMS
+      - name: Exercise the input lock and a real public replay with ABC
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y berkeley-abc
           cd LeanSynth-1.8.0-linux-x86_64
-          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --prepare-only
-          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --offline --design priority --mode off
+          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --require-abc --prepare-only
+          ./python3 benchmarks/rtl/reproduce.py --output "$RUNNER_TEMP/epfl" --require-abc --offline --design priority --mode off
+          ./leansynth --json verify "$RUNNER_TEMP/epfl/priority/off" | ./python3 -c 'import json,sys; r=json.load(sys.stdin); print(r["status"],r["method"]); assert r["status"]=="pass"'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: private-docker-image
