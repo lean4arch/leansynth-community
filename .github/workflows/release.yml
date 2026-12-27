@@ -36,6 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          # Check out the commit explicitly. With a tag ref the checkout action
+          # can replace the annotated tag in the runner with its peeled commit.
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Require trusted repository, commit and proof results
@@ -50,6 +53,14 @@ jobs:
           test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
           if [ "$OP" = publish ]; then
             test "$GITHUB_REF" = refs/tags/v1.8.0
+            # Only the immutable tag object from the remote is trusted here.
+            remote_tag=$(gh api "$repo/git/ref/tags/v1.8.0" --jq 'select(.object.type=="tag") | .object.sha')
+            [[ "$remote_tag" =~ ^[0-9a-f]{40}$ ]]
+            if [ "$(git rev-parse --verify refs/tags/v1.8.0 || true)" != "$remote_tag" ]; then
+              git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch --no-tags origin +refs/tags/v1.8.0:refs/tags/v1.8.0
+            fi
+            test "$(git rev-parse refs/tags/v1.8.0)" = "$remote_tag"
+            test "$(git rev-parse 'refs/tags/v1.8.0^{}')" = "$GITHUB_SHA"
             git -c gpg.ssh.allowedSignersFile="$PWD/tools/allowed_signers" verify-tag v1.8.0
             python3 -B tools/privacy.py --release-tag v1.8.0
             [[ "$REHEARSAL" =~ ^[0-9]+$ ]]
