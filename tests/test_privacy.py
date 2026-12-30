@@ -84,6 +84,26 @@ class TestPrivacy(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unreviewed table"):
             privacy.Audit().member("offsite.csv", b"data")
 
+    def test_reviewed_adp_summaries(self):
+        audit = privacy.Audit()
+        for name in ("README.md", "README.zh-CN.md", "docs/assets/adp.svg", "docs/assets/adp.zh-CN.svg"):
+            with self.subTest(name=name):
+                data = (privacy.ROOT / name).read_bytes()
+                audit.member(name, data)
+                with self.assertRaisesRegex(ValueError, "external comparison"):
+                    audit.member(name, data.replace(b"25.4%", b"25.5%", 1))
+                with self.assertRaisesRegex(ValueError, "external comparison"):
+                    audit.member("copy/" + name, data)
+                if name.endswith(".md"):
+                    audit.member("SOURCE-" + name, data, portable=True)
+                    audit.member(name, data + b"\nUnrelated edit\n")
+                    extra = b"\nDC,1\n"
+                    for edited in (extra + data, data + extra, data + data):
+                        with self.assertRaisesRegex(ValueError, "external comparison"):
+                            audit.member(name, edited)
+                    with self.assertRaisesRegex(ValueError, "email"):
+                        audit.member(name, data + b"\ncontact@" + b"sample.example")
+
     def test_archive_metadata(self):
         with TemporaryDirectory() as folder:
             p = Path(folder) / "demo.zip"

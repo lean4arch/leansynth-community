@@ -2,6 +2,29 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Web GUI](#web-gui) · [1.8.0 results](#rtl-experiments) · [Frontiers](#area-and-delay-frontiers) · [Ablations](#ablations) · [Documentation](#documentation) · [Apache-2.0](LICENSE)
 
+<!-- adp-summary -->
+![LeanSynth vs. Synopsys Design Compiler on SKY130 HD. Geometric-mean area–delay product was 25.4% lower than DC-SS on 119 jointly feasible targets. XiangShan saw a 27.5% reduction with 43 wins out of 52, and EPFL a 23.7% reduction with 48 wins out of 67.](docs/assets/adp.svg)
+
+<details>
+<summary><strong>Research benchmark · LeanSynth had lower ADP than DC-SS on 91 of 119 paired targets.</strong> See conditions and results.</summary>
+
+This study used the paper’s research flow, which differs from the community edition’s default configuration. Each tool returned one netlist per target (a design and clock period). On the 119 targets that both tools met across 24 designs, LeanSynth’s geometric-mean area–delay product (ADP) was **25.4% lower**.
+
+- **Scope.** We tested 13 XiangShan modules and 20 EPFL circuits at 8, 12, 16, 20, 32 and 64 ns. We compared the 186 of 198 targets with results from both tools. LeanSynth shared 48 search decisions across the six periods of each design. DC-SS used Synopsys Design Compiler L-2016.03-SP1 with `compile -map_effort medium` at the slow corner. The tools ran without a matched time budget.
+- **Constraints.** Both tools used SKY130 HD, ideal interconnect, a 0.1 ns input transition, a 0.02 pF output load and a setup budget of T − 4.2 ns. Each netlist had to pass equivalence checking and meet setup, hold, slew and capacitance limits at all three corners (SS, TT, FF).
+- **Metric.** ADP is cell area times the largest delay across the three corners. We took the geometric mean of the LeanSynth/DC ADP ratios, weighting each jointly feasible target equally. A win means strictly lower ADP.
+
+| Output selection | LeanSynth feasible | DC feasible | Lower ADP / jointly feasible | ADP reduction |
+| --- | ---: | ---: | ---: | ---: |
+| **One per target (DC-SS)** | **152** | **122** | **91 / 119** | **25.4%** |
+| Six reusable outputs per tool (DC-SS) | 152 | 141 | 101 / 134 | 23.2% |
+| Full LeanSynth archive vs. pooled DC flows | 152 | 161 | 100 / 151 | 12.2% |
+
+With reuse, each tool selects its smallest feasible netlist for each target. Pooling DC flows gives DC more feasible targets than LeanSynth. Each row compares ADP on its own paired set.
+
+</details>
+<!-- /adp-summary -->
+
 **Community edition · 1.8.0**　[Verify and install](docs/distribution.md) · [Reproduce experiments](docs/reproduction.md) · [Proof coverage](docs/proofs.md) · [Contribute](CONTRIBUTING.md)
 
 **LeanSynth is a logic synthesis framework with optional proof-guided learning.** It maps supported RTL, NAND graphs and structured JSON to standard cells from a Liberty library. Explore the area–delay Pareto frontier and inspect the selected netlist through the CLI, Web GUI, Python or Tcl.

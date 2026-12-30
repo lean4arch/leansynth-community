@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300" role="img" aria-labelledby="title desc">
+  <title id="title">LeanSynth 与 Synopsys Design Compiler 对比</title>
+  <desc id="desc">SKY130 HD 研究实验，对比 2016 版 DC 的慢角流程。119 个共同达标目标的面积延迟积几何均值降低 25.4%。香山 52 个目标中有 43 个更低，EPFL 67 个目标中有 48 个更低。</desc>
+  <rect x="1" y="1" width="1118" height="298" rx="15" fill="#f7fafc" stroke="#d4e0ea" stroke-width="2"/>
+  <path d="M32 72H1088M425 99V270" stroke="#cfdee8" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#102e50">
+    <text x="32" y="48" font-size="30" font-weight="700" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">LeanSynth 与 Synopsys Design Compiler 对比</text>
+    <text x="1088" y="47" font-size="22" font-weight="700" fill="#435e77" text-anchor="end">SKY130 HD  ·  DC-SS 2016</text>
+    <text x="32" y="181" font-size="104" font-weight="700" fill="#007363" letter-spacing="-3">25.4%</text>
+    <path d="M361 114V168M339 147L361 169L383 147" fill="none" stroke="#007363" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="36" y="224" font-size="28" font-weight="700" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">面积延迟积（ADP）降幅</text>
+    <text x="36" y="261" font-size="21" font-weight="400" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#435e77">按 119 个共同达标目标计算几何均值</text>
+    <text x="460" y="112" font-size="21" font-weight="600" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#435e77">基准集</text>
+    <text x="635" y="112" font-size="21" font-weight="600" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#435e77">ADP 降幅</text>
+    <text x="1086" y="112" font-size="21" font-weight="600" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#435e77" text-anchor="end">胜出 / 共同达标</text>
+    <text x="460" y="166" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">总体</text>
+    <rect x="635" y="148" width="203.2" height="20" rx="3" fill="#007363"/>
+    <text x="946" y="166" font-size="25" font-weight="700" fill="#007363" text-anchor="end">25.4%</text>
+    <text x="1086" y="166" font-size="24" font-weight="700" text-anchor="end">91 / 119</text>
+    <text x="460" y="216" font-size="24" font-weight="500" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">香山</text>
+    <rect x="635" y="198" width="220" height="20" rx="3" fill="#38689e"/>
+    <text x="946" y="216" font-size="25" font-weight="700" fill="#38689e" text-anchor="end">27.5%</text>
+    <text x="1086" y="216" font-size="24" font-weight="500" text-anchor="end">43 / 52</text>
+    <text x="460" y="266" font-size="24" font-weight="500">EPFL</text>
+    <rect x="635" y="248" width="189.6" height="20" rx="3" fill="#38689e"/>
+    <text x="946" y="266" font-size="25" font-weight="700" fill="#38689e" text-anchor="end">23.7%</text>
+    <text x="1086" y="266" font-size="24" font-weight="500" text-anchor="end">48 / 67</text>
+  </g>
+</svg>

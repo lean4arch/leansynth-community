@@ -20,6 +20,14 @@ EXCEPTIONS = "tools/reviewed-upstream.sha256"
 RELEASE_IDENTITY = b"LeanSynth Release <release@localhost>"
 MAX_FILE = 256 * 1024 * 1024
 MAX_TOTAL = 1024 * 1024 * 1024
+COMPARISON = re.compile(rb"(?i)\b(?:d[c]|design[ _-]compiler)\b")
+# Reviewed aggregates only. Pin each figure and the marked section of each README.
+ADP_SUMMARIES = {
+    "README.md": "d6be1be778395d866d70141e43958990695b53e48daad740995f73adca2f8265",
+    "README.zh-CN.md": "cf43166f84cf0dfbc331f8682599209478c90e14dee6cc348ebfde9b94522e7b",
+    "docs/assets/adp.svg": "bd6ec9da4327f74946397126affb7cbf9dfbcaf0f8adfc2f82ca0fd85861a7a4",
+    "docs/assets/adp.zh-CN.svg": "7a59882bd850d432e1301f6e8088d944b2c47a170142e907d7afdc4728091bb1",
+}
 EMAIL = re.compile(rb"(?i)(?<![\w.+-])[\w.+-]{1,64}@[a-z0-9][a-z0-9.-]{0,98}\.[a-z]{2,24}\b")
 PRIVATE_IP = re.compile(
     rb"(?<![\w.])(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168|169\.254)"
@@ -67,6 +75,20 @@ BAD_NAME = re.compile(
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def reviewed_summary(name, data, portable=False):
+    if portable and name in ("SOURCE-README.md", "SOURCE-README.zh-CN.md"):
+        name = name.removeprefix("SOURCE-")
+    if name not in ADP_SUMMARIES:
+        return False
+    if name.endswith(".md"):
+        before, start, rest = data.partition(b"<!-- adp-summary -->")
+        body, end, after = rest.partition(b"<!-- /adp-summary -->")
+        if not start or not end or COMPARISON.search(before) or COMPARISON.search(after):
+            return False
+        data = start + body + end
+    return digest(data) == ADP_SUMMARIES[name]
 
 
 def expect(ok, message):
@@ -171,7 +193,7 @@ class Audit:
     def member(self, name, data, portable=False):
         self.path(name)
         if name.endswith((".csv", ".md", ".svg", ".html", ".json", ".txt")):
-            expect(not re.search(rb"(?i)\b(?:d[c]|design[ _-]compiler)\b", data),
+            expect(not COMPARISON.search(data) or reviewed_summary(name, data, portable),
                    "unexpected external comparison in release data")
         if name.endswith(".csv"):
             expect(name.startswith("benchmarks/"), "unreviewed table")

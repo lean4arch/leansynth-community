@@ -61,6 +61,8 @@ demo
 docs/analysis.md
 docs/api.md
 docs/architecture.md
+docs/assets/adp.svg
+docs/assets/adp.zh-CN.svg
 docs/assets/architecture.svg
 docs/assets/architecture.zh-CN.svg
 docs/assets/frontier.svg
