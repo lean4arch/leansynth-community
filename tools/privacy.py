@@ -29,7 +29,7 @@ ADP_SUMMARIES = {
     "docs/assets/adp.zh-CN.svg": "7a59882bd850d432e1301f6e8088d944b2c47a170142e907d7afdc4728091bb1",
 }
 # The preprint title names the baseline. Both READMEs use this exact BibTeX block.
-PAPER_BIBTEX_SHA256 = "455df472738f56a569c829c1f119cb0c4f633fba33ec5fa34042f418ace13b20"
+PAPER_BIBTEX_SHA256 = "c2b77e272833388d7cdfb91fa4d954e8d6461db653cb846fe313ddba8e7dcd38"
 EMAIL = re.compile(rb"(?i)(?<![\w.+-])[\w.+-]{1,64}@[a-z0-9][a-z0-9.-]{0,98}\.[a-z]{2,24}\b")
 PRIVATE_IP = re.compile(
     rb"(?<![\w.])(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168|169\.254)"

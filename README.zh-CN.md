@@ -217,7 +217,8 @@ python3 -B tests/check_mapped.py examples/adder2/nand.txt build/adder/mapped.v
 ```bibtex
 @misc{leansynth2026,
   author       = {{leansynth team}},
-  title        = {{LeanSynth: An AI-Generated Logic Synthesizer Competitive with Synopsys Design Compiler}},
+  title        = {{LeanSynth: An AI-Generated Logic Synthesizer
+                  Competitive with Synopsys Design Compiler}},
   year         = {2026},
   howpublished = {OpenReview, Anonymous Preprint Server},
   url          = {https://openreview.net/forum?id=PnXhgZlxBZ}
