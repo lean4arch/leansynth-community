@@ -1,0 +1,36 @@
+<svg viewBox="0 0 590 324" xmlns="http://www.w3.org/2000/svg" class="diagram" aria-label="[[Interactive full adder. Toggle the three inputs.||交互式全加器，可切换三个输入。]]" role="group">
+ <defs>
+   <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle fill="#b7cdd1" opacity=".62" cx="2" cy="2" r="1.05"/></pattern>
+   <path id="xor" d="M-7 -24Q11 0 -7 24 M0 -24Q19 0 0 24Q45 25 59 0Q45 -25 0 -24Z"/>
+   <path id="and" d="M0 -22H26A22 22 0 0 1 26 22H0Z"/>
+   <path id="or" d="M0 -24Q19 0 0 24Q45 25 59 0Q45 -25 0 -24Z"/>
+ </defs>
+ <rect width="590" height="324" fill="url(#dots)"/>
+ <g class="wires" fill="none">
+   <path data-s="a" d="M61 56H102V72H166 M102 56V244H161"/>
+   <path data-s="b" d="M61 116H130V96H166 M130 116V268H161"/>
+   <path data-s="ci" d="M61 184H287V96H337 M287 184V196H331"/>
+   <path data-s="p" d="M218 84H252V72H337 M252 84V172H331"/>
+   <path data-s="g" d="M209 256H410V232H443"/>
+   <path data-s="t" d="M379 184H410V208H443"/>
+   <path data-s="sum" d="M389 84H529"/>
+   <path data-s="co" d="M495 220H529"/>
+ </g>
+ <g class="junctions">
+   <circle data-s="a" cx="102" cy="56" r="4.5"/><circle data-s="b" cx="130" cy="116" r="4.5"/>
+   <circle data-s="ci" cx="287" cy="184" r="4.5"/><circle data-s="p" cx="252" cy="84" r="4.5"/>
+ </g>
+ <g class="gate">
+   <use href="#xor" x="159" y="84" data-s="p"/><use href="#xor" x="330" y="84" data-s="sum"/>
+   <use href="#and" x="161" y="256" data-s="g"/><use href="#and" x="331" y="184" data-s="t"/>
+   <use href="#or" x="436" y="220" data-s="co"/>
+ </g>
+ <g class="pins">
+   <g data-pin="a" tabindex="0" role="button" aria-label="A" transform="translate(45 56)"><text y="-26">A</text><circle data-s="a" r="17"/><text class="bit" y="6">1</text></g>
+   <g data-pin="b" tabindex="0" role="button" aria-label="B" transform="translate(45 116)"><text y="-23">B</text><circle data-s="b" r="17"/><text class="bit" y="6">0</text></g>
+   <g data-pin="ci" tabindex="0" role="button" aria-label="Carry in" transform="translate(45 184)"><text y="-25">Cᵢₙ</text><circle data-s="ci" r="17"/><text class="bit" y="6">1</text></g>
+   <g transform="translate(543 84)"><text y="-29">S</text><rect data-s="sum" width="32" height="32" x="-16" y="-16" rx="4"/><text class="bit" y="6">0</text></g>
+   <g transform="translate(543 220)"><text y="-29">Cₒᵤₜ</text><rect data-s="co" width="32" height="32" x="-16" y="-16" rx="4"/><text class="bit" y="6">1</text></g>
+ </g>
+ <g class="formulas"><text x="352" y="42">A ⊕ B ⊕ Cᵢₙ</text><text x="402" y="280">AB + Cᵢₙ(A ⊕ B)</text></g>
+</svg>

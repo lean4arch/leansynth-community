@@ -1,5 +1,7 @@
 # ![LeanSynth 1.8.0 · Lean 4 · Liberty](docs/assets/leansynth.svg)
 
+**[Project website](https://lean4arch.github.io/leansynth-community/) · [90-second demo](https://lean4arch.github.io/leansynth-community/#demo) · [Interactive lab](https://lean4arch.github.io/leansynth-community/#experiments) · [Pareto explorer](https://lean4arch.github.io/leansynth-community/#frontier)** · [Discussions](https://github.com/lean4arch/leansynth-community/discussions)
+
 [简体中文](README.zh-CN.md) · **[Paper](https://openreview.net/forum?id=PnXhgZlxBZ "LeanSynth on OpenReview")** · [BibTeX](#citation-and-license) · [Quick start](#quick-start) · [Web GUI](#web-gui) · [1.8.0 results](#rtl-experiments) · [Frontiers](#area-and-delay-frontiers) · [Ablations](#ablations) · [Documentation](#documentation) · [Apache-2.0](LICENSE)
 
 <!-- adp-summary -->
@@ -37,6 +39,22 @@ With reuse, each tool selects its smallest feasible netlist for each target. Poo
 
 ## Quick start
 
+**Prebuilt package.** Download the [Linux x86-64 archive](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz) and its [SHA-256 checksum](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz.sha256). Follow the [installation guide](tools/portable/USAGE.md) and run `./demo` in the extracted directory. It checks the environment, maps XOR and writes an offline report without a local compiler. The [1.8.0 release](https://github.com/lean4arch/leansynth-community/releases/tag/v1.8.0) also includes both source formats.
+
+### Three experiments without a compiler
+
+Use the browser links to check every input of a saved, selected netlist. To synthesize from scratch, run a command below at the root of the community repository on `main` with Linux x86-64 and Python 3.10+. The first run downloads and verifies the pinned v1.8.0 release archive (about 87 MB).
+
+| Circuit | Fresh synthesis | Browser check |
+| --- | --- | --- |
+| 8-bit ripple-carry adder | `./demo adder` | [131,072 inputs](https://lean4arch.github.io/leansynth-community/#adder) |
+| EPFL int2float RTL | `./demo epfl` | [2,048 inputs](https://lean4arch.github.io/leansynth-community/#epfl) |
+| 6 × 6 multiplier at six clock periods | `./demo pareto` | [4,096 inputs](https://lean4arch.github.io/leansynth-community/#pareto) |
+
+These commands use the [runner on main](examples/lab.py). The signed archive retains its original `./demo` XOR example. You can also [download the runner](https://lean4arch.github.io/leansynth-community/lab.py) and run `python3 lab.py adder`, `python3 lab.py epfl` or `python3 lab.py pareto` without a checkout. See the [instructions](examples/README.md#reproduce-a-synthesis-experiment) and [recorded runs](https://github.com/lean4arch/leansynth-community/actions/runs/52724596874).
+
+### More installation options
+
 **From source.** Use a writable checkout on Linux x86-64. On Ubuntu 22.04, run these commands from the repository root to synthesize the four-NAND XOR shown in the banner.
 
 ```sh
@@ -49,8 +67,6 @@ make -j4
 ```
 
 The check covers all four input assignments. Find the mapped cells in `build/xor/netlist/mapped.v` and the report in `build/xor/reports/index.html`. On a server, omit `--open` and copy the whole output directory to view the report locally. Use a new output directory for each synthesis run.
-
-**Prebuilt package.** Download the [Linux x86-64 archive](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz) and its [SHA-256 checksum](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz.sha256). Follow the [installation guide](tools/portable/USAGE.md) and run `./demo` in the extracted directory. It checks the environment, maps XOR and writes an offline report without a local compiler. The [1.8.0 release](https://github.com/lean4arch/leansynth-community/releases/tag/v1.8.0) also includes both source formats.
 
 **Installation options.** For a source build, see the [Linux dependency lock](requirements-linux.lock). For a local install or Docker, first [verify the release](docs/distribution.md), then choose one of these options in the extracted Linux package.
 

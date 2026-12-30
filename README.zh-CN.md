@@ -1,5 +1,7 @@
 # ![LeanSynth 1.8.0 · Lean 4 · Liberty](docs/assets/leansynth.svg)
 
+**[独立官网](https://lean4arch.github.io/leansynth-community/zh/) · [90 秒演示](https://lean4arch.github.io/leansynth-community/zh/#demo) · [在线实验](https://lean4arch.github.io/leansynth-community/zh/#experiments) · [交互式帕累托前沿](https://lean4arch.github.io/leansynth-community/zh/#frontier)** · [讨论区](https://github.com/lean4arch/leansynth-community/discussions)
+
 [English](README.md) · **[论文](https://openreview.net/forum?id=PnXhgZlxBZ "OpenReview 上的 LeanSynth 论文")** · [BibTeX](#引用与许可) · [快速开始](#快速开始) · [图形界面](#图形界面) · [1.8.0 实验](#rtl-实验) · [帕累托前沿](#面积与延迟帕累托前沿) · [逐项消融](#逐项消融) · [使用文档](#使用文档) · [Apache-2.0](LICENSE)
 
 <!-- adp-summary -->
@@ -37,6 +39,22 @@
 
 ## 快速开始
 
+**使用免编译包。** 下载 [Linux x86-64 免编译包](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz)和 [SHA-256 校验文件](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz.sha256)，按[安装指南](tools/portable/README.zh-CN.md)校验并解压，然后运行 `./demo`。脚本会检查环境、综合异或电路并生成离线报告，无需本地编译器。[1.8.0 发布页](https://github.com/lean4arch/leansynth-community/releases/tag/v1.8.0)还提供两种格式的源码包。
+
+### 三项免编译实验
+
+在浏览器中点击复核，即可枚举已选网表的全部输入。重新综合时，在社区仓库的 `main` 分支根目录使用 Linux x86-64 和 Python 3.10+ 运行下表命令。首次运行下载并校验约 87 MB 的 v1.8.0 免编译包。
+
+| 电路 | 从头综合 | 在线复核 |
+| --- | --- | --- |
+| 8 位行波进位加法器 | `./demo adder` | [131,072 组输入](https://lean4arch.github.io/leansynth-community/zh/#adder) |
+| EPFL int2float 原始 RTL | `./demo epfl` | [2,048 组输入](https://lean4arch.github.io/leansynth-community/zh/#epfl) |
+| 6 × 6 乘法器，六种时钟周期 | `./demo pareto` | [4,096 组输入](https://lean4arch.github.io/leansynth-community/zh/#pareto) |
+
+新命令由主分支的 [实验脚本](examples/lab.py) 提供。已签名的发行包仍使用原有的 `./demo` 异或示例。无需克隆即可[单独下载脚本](https://lean4arch.github.io/leansynth-community/lab.py)，运行 `python3 lab.py adder`、`python3 lab.py epfl` 或 `python3 lab.py pareto`。参阅[运行说明](examples/README.md#reproduce-a-synthesis-experiment)及[公开复现记录](https://github.com/lean4arch/leansynth-community/actions/runs/52724596874)。
+
+### 其他安装方式
+
 **从源码运行。** 在 Linux x86-64 上使用可写的源码目录。以 Ubuntu 22.04 为例，在仓库根目录执行以下命令，即可综合页首所示的异或电路。该电路由四个与非门组成。
 
 ```sh
@@ -49,8 +67,6 @@ make -j4
 ```
 
 等价检查会穷举全部四种输入组合。映射网表位于 `build/xor/netlist/mapped.v`，离线报告位于 `build/xor/reports/index.html`。在无桌面的服务器上，省略 `--open`，将完整输出目录复制到本地后打开报告。每次综合请指定新的输出目录。
-
-**使用免编译包。** 下载 [Linux x86-64 免编译包](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz)和 [SHA-256 校验文件](https://github.com/lean4arch/leansynth-community/releases/download/v1.8.0/LeanSynth-1.8.0-linux-x86_64.tar.gz.sha256)，按[安装指南](tools/portable/README.zh-CN.md)校验并解压，然后运行 `./demo`。脚本会检查环境、综合异或电路并生成离线报告，无需本地编译器。[1.8.0 发布页](https://github.com/lean4arch/leansynth-community/releases/tag/v1.8.0)还提供两种格式的源码包。
 
 **安装选项。** 源码开发可使用 [Linux 依赖锁](requirements-linux.lock)。免编译包支持无管理员权限安装和 Docker。下载后先按[发布校验指南](docs/distribution.md)核实签名与摘要，再在解压目录选择一种方式。
 

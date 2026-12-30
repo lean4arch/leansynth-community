@@ -9,3 +9,6 @@
 *.sv text eol=lf
 *.sdc text eol=lf
 /leansynth text eol=lf
+*.mp4 binary
+*.jpg binary
+site/vendor/pretext.js linguist-vendored
