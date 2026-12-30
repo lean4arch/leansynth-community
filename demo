@@ -3,7 +3,11 @@
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 case "${1:-}" in
-    -h|--help) echo "Usage: ./demo [new-output-directory]"; exit 0 ;;
+    -h|--help)
+        echo "Usage: ./demo [new-output-directory] | ./demo {adder|epfl|pareto} [--output DIR] [--cache DIR] [--offline]"
+        exit 0 ;;
+    adder|epfl|pareto)
+        exec python3 -B "$root/examples/lab.py" "$@" ;;
 esac
 if (( $# > 1 )); then echo "Usage: ./demo [new-output-directory]" >&2; exit 2; fi
 if [[ ! -x "$root/leansynth" ]]; then

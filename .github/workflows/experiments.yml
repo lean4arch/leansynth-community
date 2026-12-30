@@ -1,0 +1,45 @@
+name: Reproduce a synthesis experiment
+"on":
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: Experiment to run on Linux
+        required: true
+        default: all
+        type: choice
+        options: [adder, epfl, pareto, all]
+  push:
+    branches: [main]
+    paths: ['demo', 'examples/lab.py', '.github/workflows/experiments.yml']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment: [adder, epfl, pareto]
+    env:
+      DEMO: ${{ matrix.experiment }}
+      SELECTED: ${{ inputs.experiment || 'all' }}
+    steps:
+      - if: env.SELECTED == 'all' || env.SELECTED == env.DEMO
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - if: env.SELECTED == 'all' || env.SELECTED == env.DEMO
+        name: Map from source and exhaustively compare the selected netlist
+        run: |
+          python3 -B tools/check_kernel.py
+          ./demo "$DEMO" --output build/lab
+          python3 -B tools/privacy.py --source
+          python3 -B -c "from tools.privacy import Audit; from pathlib import Path; Audit().member('observation.json', Path('build/lab/observation.json').read_bytes())"
+      - if: env.SELECTED == 'all' || env.SELECTED == env.DEMO
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: observation-${{ matrix.experiment }}
+          path: build/lab/observation.json
+          if-no-files-found: error
+          retention-days: 14

@@ -95,6 +95,7 @@ examples/README.md
 examples/adder2/nand.txt
 examples/api/run.py
 examples/api/run.tcl
+examples/lab.py
 examples/leansynth.toml
 examples/state/demo_banked_macro.json
 examples/state/demo_macro.json
