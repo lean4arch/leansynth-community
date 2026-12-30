@@ -1,6 +1,6 @@
 # ![LeanSynth 1.8.0 · Lean 4 · Liberty](docs/assets/leansynth.svg)
 
-[English](README.md) · [快速开始](#快速开始) · [图形界面](#图形界面) · [1.8.0 实验](#rtl-实验) · [帕累托前沿](#面积与延迟帕累托前沿) · [逐项消融](#逐项消融) · [使用文档](#使用文档) · [Apache-2.0](LICENSE)
+[English](README.md) · **[论文](https://openreview.net/forum?id=PnXhgZlxBZ "OpenReview 上的 LeanSynth 论文")** · [快速开始](#快速开始) · [图形界面](#图形界面) · [1.8.0 实验](#rtl-实验) · [帕累托前沿](#面积与延迟帕累托前沿) · [逐项消融](#逐项消融) · [使用文档](#使用文档) · [Apache-2.0](LICENSE)
 
 <!-- adp-summary -->
 ![LeanSynth 与 Synopsys Design Compiler 在 SKY130 HD 上的对比。119 个共同达标目标中，LeanSynth 的面积延迟积几何均值比 DC-SS 低 25.4%。香山降低 27.5%，52 个目标中胜出 43 个。EPFL 降低 23.7%，67 个目标中胜出 48 个。](docs/assets/adp.zh-CN.svg)
@@ -212,7 +212,9 @@ python3 -B tests/check_mapped.py examples/adder2/nand.txt build/adder/mapped.v
 
 ## 引用与许可
 
-[引用文件](CITATION.cff) · [社区治理](GOVERNANCE.md) · [数据范围](docs/privacy.md)
+如需介绍 LeanSynth 的综合方法或使用实验结果，请引用 [OpenReview 上的 LeanSynth 论文](https://openreview.net/forum?id=PnXhgZlxBZ)。
+
+[软件引用](CITATION.cff) · [社区治理](GOVERNANCE.md) · [数据范围](docs/privacy.md)
 
 LeanSynth contributors. *[LeanSynth](https://github.com/lean4arch/leansynth-community)*, version 1.8.0. Software. 为便于复现实验，请同时记录提交号、时序约束、工艺角和搜索预算。
 

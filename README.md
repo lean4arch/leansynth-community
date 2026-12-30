@@ -1,6 +1,6 @@
 # ![LeanSynth 1.8.0 · Lean 4 · Liberty](docs/assets/leansynth.svg)
 
-[简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Web GUI](#web-gui) · [1.8.0 results](#rtl-experiments) · [Frontiers](#area-and-delay-frontiers) · [Ablations](#ablations) · [Documentation](#documentation) · [Apache-2.0](LICENSE)
+[简体中文](README.zh-CN.md) · **[Paper](https://openreview.net/forum?id=PnXhgZlxBZ "LeanSynth on OpenReview")** · [Quick start](#quick-start) · [Web GUI](#web-gui) · [1.8.0 results](#rtl-experiments) · [Frontiers](#area-and-delay-frontiers) · [Ablations](#ablations) · [Documentation](#documentation) · [Apache-2.0](LICENSE)
 
 <!-- adp-summary -->
 ![LeanSynth vs. Synopsys Design Compiler on SKY130 HD. Geometric-mean area–delay product was 25.4% lower than DC-SS on 119 jointly feasible targets. XiangShan saw a 27.5% reduction with 43 wins out of 52, and EPFL a 23.7% reduction with 48 wins out of 67.](docs/assets/adp.svg)
@@ -212,7 +212,9 @@ Run `make check-kernel` to verify the engine manifest and `make check` for backe
 
 ## Citation and license
 
-[Citation metadata](CITATION.cff) · [Governance](GOVERNANCE.md) · [Data inventory](docs/privacy.md)
+For the synthesis method and benchmark results, cite the [LeanSynth paper on OpenReview](https://openreview.net/forum?id=PnXhgZlxBZ).
+
+[Software citation](CITATION.cff) · [Governance](GOVERNANCE.md) · [Data inventory](docs/privacy.md)
 
 LeanSynth contributors. *[LeanSynth](https://github.com/lean4arch/leansynth-community)*, version 1.8.0. Software. For reproducible experiments, also report the commit, constraints, library corners and search budget.
 
