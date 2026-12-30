@@ -104,6 +104,24 @@ class TestPrivacy(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "email"):
                         audit.member(name, data + b"\ncontact@" + b"sample.example")
 
+    def test_only_reviewed_paper_citation(self):
+        audit = privacy.Audit()
+        for name in ("README.md", "README.zh-CN.md"):
+            with self.subTest(name=name):
+                data = (privacy.ROOT / name).read_bytes()
+                self.assertEqual(data.count(b"```bibtex\n"), 1)
+                start = data.index(b"```bibtex\n")
+                block = data[start:data.index(b"\n```", start) + 4]
+                self.assertEqual(privacy.digest(block), privacy.PAPER_BIBTEX_SHA256)
+                self.assertIn(b"{{leansynth team}}", block)
+                audit.member(name, data)
+                for edited in (data + b"\n" + block, data.replace(b"{{leansynth team}}", b"other"),
+                               data.replace(b"@misc{", b"DC,1\n@misc{")):
+                    with self.assertRaisesRegex(ValueError, "external comparison"):
+                        audit.member(name, edited)
+                with self.assertRaisesRegex(ValueError, "external comparison"):
+                    audit.member("docs/other.md", block)
+
     def test_archive_metadata(self):
         with TemporaryDirectory() as folder:
             p = Path(folder) / "demo.zip"

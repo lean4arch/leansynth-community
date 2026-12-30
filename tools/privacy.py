@@ -28,6 +28,8 @@ ADP_SUMMARIES = {
     "docs/assets/adp.svg": "bd6ec9da4327f74946397126affb7cbf9dfbcaf0f8adfc2f82ca0fd85861a7a4",
     "docs/assets/adp.zh-CN.svg": "7a59882bd850d432e1301f6e8088d944b2c47a170142e907d7afdc4728091bb1",
 }
+# The preprint title names the baseline. Both READMEs use this exact BibTeX block.
+PAPER_BIBTEX_SHA256 = "455df472738f56a569c829c1f119cb0c4f633fba33ec5fa34042f418ace13b20"
 EMAIL = re.compile(rb"(?i)(?<![\w.+-])[\w.+-]{1,64}@[a-z0-9][a-z0-9.-]{0,98}\.[a-z]{2,24}\b")
 PRIVATE_IP = re.compile(
     rb"(?<![\w.])(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168|169\.254)"
@@ -85,6 +87,9 @@ def reviewed_summary(name, data, portable=False):
     if name.endswith(".md"):
         before, start, rest = data.partition(b"<!-- adp-summary -->")
         body, end, after = rest.partition(b"<!-- /adp-summary -->")
+        citation = re.search(rb"^```bibtex\n.*?^```$", after, re.MULTILINE | re.DOTALL)
+        if citation and digest(citation.group()) == PAPER_BIBTEX_SHA256:
+            after = after[:citation.start()] + after[citation.end():]
         if not start or not end or COMPARISON.search(before) or COMPARISON.search(after):
             return False
         data = start + body + end
